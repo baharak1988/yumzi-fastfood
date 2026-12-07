@@ -1,0 +1,145 @@
+<!doctype html>
+<html class="dark" dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <title>سبد خرید و تسویه حساب VIP — YUMZI / یامزی</title>
+    <meta
+      name="description"
+      content="سبد خرید و تسویه حساب VIP یامزی با محاسبه دقیق فاکتور، انتخاب شعبه و ثبت آنی سفارش."
+    />
+    <meta property="og:title" content="سبد خرید و تسویه حساب VIP — YUMZI / یامزی" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script defer src="./assets/js/catalog.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body
+    data-page="cart"
+    class="bg-[#0b0d0d] text-[#e2e2e2] antialiased selection:bg-[#f0b209] selection:text-[#261900] min-h-screen flex flex-col"
+  >
+    <div id="yumzi-navbar"></div>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-6 py-10">
+      <div class="mb-10">
+        <h1 class="text-3xl md:text-5xl font-bold text-[#e2e2e2] mb-2">سبد خرید و تسویه حساب VIP</h1>
+        <p class="text-[#d4c5ac] text-base">تجربه سفارش‌گذاری فوق‌العاده سریع و لوکس با یامزی</p>
+      </div>
+
+      <div id="cart-confirmation-box" class="hidden"></div>
+
+      <form id="cart-checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Main Column -->
+        <div class="lg:col-span-7 flex flex-col gap-8">
+          <section class="bg-[#1a1c1c]/80 backdrop-blur-xl border border-[#504533]/25 rounded-xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-[#e2d1ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex justify-between items-center mb-6 relative z-10">
+              <h2 class="text-lg font-bold text-[#e2e2e2]">اقلام انتخاب شده</h2>
+              <span id="cart-items-count" class="text-sm text-[#d4c5ac] tabular-nums">۰ آیتم</span>
+            </div>
+            <div id="cart-items-list"></div>
+          </section>
+
+          <section class="bg-[#1a1c1c]/80 backdrop-blur-xl border border-[#504533]/25 rounded-xl p-6 shadow-xl">
+            <h2 class="text-lg font-bold text-[#e2e2e2] mb-6">اطلاعات تحویل VIP</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="cart-full-name" class="block text-xs font-medium text-[#d4c5ac] mb-1.5">
+                  نام و نام خانوادگی
+                </label>
+                <input
+                  id="cart-full-name"
+                  type="text"
+                  placeholder="مثال: آریا رستگار"
+                  class="w-full bg-[#1e2020] border border-[#504533]/35 rounded-lg px-4 py-2.5 text-sm text-[#e2e2e2] focus:border-[#ffd278] outline-none transition-all"
+                />
+              </div>
+              <div>
+                <label for="cart-phone" class="block text-xs font-medium text-[#d4c5ac] mb-1.5">
+                  شماره تماس
+                </label>
+                <input
+                  id="cart-phone"
+                  type="tel"
+                  placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+                  class="w-full bg-[#1e2020] border border-[#504533]/35 rounded-lg px-4 py-2.5 text-sm text-[#e2e2e2] focus:border-[#ffd278] outline-none transition-all"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-medium text-[#d4c5ac] mb-2">انتخاب شعبه تحویل</label>
+                <div id="cart-branches-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <div class="md:col-span-2">
+                <label for="cart-address" class="block text-xs font-medium text-[#d4c5ac] mb-1.5">
+                  آدرس دقیق پستی
+                </label>
+                <textarea
+                  id="cart-address"
+                  rows="3"
+                  placeholder="خیابان، کوچه، پلاک، واحد..."
+                  class="w-full bg-[#1e2020] border border-[#504533]/35 rounded-lg px-4 py-2.5 text-sm text-[#e2e2e2] focus:border-[#ffd278] outline-none transition-all"
+                ></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Summary Column -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <section class="bg-[#1a1c1c]/80 backdrop-blur-xl border border-[#504533]/25 rounded-xl p-6 shadow-xl relative overflow-hidden lg:sticky lg:top-24">
+            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-[#ffd278]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <h2 class="text-lg font-bold text-[#e2e2e2] mb-6">خلاصه فاکتور</h2>
+
+            <div class="flex flex-col gap-3.5 border-b border-[#504533]/25 pb-5 text-sm">
+              <div class="flex justify-between text-[#d4c5ac]">
+                <span>مجموع اقلام</span>
+                <span id="cart-summary-subtotal" class="text-[#e2e2e2] font-medium tabular-nums">۰ تومان</span>
+              </div>
+              <div class="flex justify-between text-[#d4c5ac]">
+                <span>مالیات بر ارزش افزوده (۱۰٪)</span>
+                <span id="cart-summary-tax" class="text-[#e2e2e2] font-medium tabular-nums">۰ تومان</span>
+              </div>
+              <div class="flex justify-between items-center text-[#d4c5ac]">
+                <span>هزینه ارسال VIP</span>
+                <span class="text-[#ffd278] font-bold bg-[#f0b209]/10 px-2.5 py-0.5 rounded text-xs">رایگان</span>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center py-5">
+              <span class="text-base font-bold text-[#e2e2e2]">مبلغ قابل پرداخت</span>
+              <span id="cart-summary-total" class="text-2xl text-[#ffd278] font-bold tabular-nums">۰ تومان</span>
+            </div>
+
+            <div class="mt-2">
+              <label class="block text-xs font-medium text-[#d4c5ac] mb-2.5">روش پرداخت</label>
+              <div id="cart-payment-methods" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full mt-6 py-4 bg-[#f0b209] text-[#402d00] text-base rounded-xl font-bold hover:brightness-110 shadow-lg shadow-[#f0b209]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>نهایی کردن و ثبت سفارش</span>
+            </button>
+          </section>
+        </div>
+      </form>
+    </main>
+
+    <div id="yumzi-footer"></div>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html class="dark" dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <title>همه محصولات پیشنهادی — YUMZI / یامزی</title>
+    <meta
+      name="description"
+      content="کلکسیون انحصاری محصولات پیشنهادی یامزی با فیلترهای سریع برگر دوبل، پیتزا ویژه، سیب‌زمینی بمب، استریپس و کمبوها."
+    />
+    <meta property="og:title" content="همه محصولات پیشنهادی — YUMZI / یامزی" />
+    <meta
+      property="og:description"
+      content="کلکسیون انحصاری محصولات پیشنهادی یامزی با طراحی لوکس و مدرن."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script defer src="./assets/js/catalog.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body
+    data-page="offers"
+    class="bg-[#0b0d0d] text-[#e2e2e2] antialiased selection:bg-[#f0b209] selection:text-[#261900] min-h-screen flex flex-col"
+  >
+    <div id="yumzi-navbar"></div>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-10">
+      <!-- Hero / Page Header -->
+      <div class="mb-10 text-center relative overflow-hidden rounded-2xl p-8 md:p-12 bg-gradient-to-br from-[#1a1c1c] to-[#1e2020] border border-[#504533]/25 shadow-2xl">
+        <div class="absolute -right-20 -top-20 w-72 h-72 bg-[#ffd278]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-[#e2d1ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <span class="inline-block py-1 px-3.5 rounded-lg bg-[#f0b209]/15 text-[#ffd278] text-xs font-medium mb-3 border border-[#ffd278]/30">
+          کلکسیون انحصاری
+        </span>
+        <h1 class="text-3xl md:text-5xl font-bold text-[#e2e2e2] mb-3">همه محصولات پیشنهادی</h1>
+        <p class="text-[#d4c5ac] max-w-2xl mx-auto text-base">
+          تجربه‌ای بی‌نظیر از تلاقی تکنولوژی پخت پیشرفته و طعم‌های فاخر، آماده‌شده برای لحظات خاص شما.
+        </p>
+      </div>
+
+      <!-- Category Filters -->
+      <div id="offers-filters" class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-8 scrollbar-none"></div>
+
+      <!-- Product Grid -->
+      <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <div id="yumzi-footer"></div>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html class="dark" dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <title>جزئیات محصول — YUMZI / یامزی</title>
+    <meta
+      name="description"
+      content="مشاهده جزئیات کامل محصول، ترکیبات، شخصی‌سازی افزودنی‌ها و نظرات مشتریان یامزی."
+    />
+    <meta property="og:title" content="جزئیات محصول — YUMZI / یامزی" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script defer src="./assets/js/catalog.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body
+    data-page="product"
+    class="bg-[#0b0d0d] text-[#e2e2e2] antialiased selection:bg-[#f0b209] selection:text-[#261900] min-h-screen flex flex-col"
+  >
+    <div id="yumzi-navbar"></div>
+
+    <div class="relative overflow-hidden flex-grow">
+      <div class="pointer-events-none absolute top-0 right-1/4 w-96 h-96 bg-purple-900/20 rounded-full blur-[120px]"></div>
+      <div class="pointer-events-none absolute top-1/3 left-10 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px]"></div>
+
+      <main class="max-w-7xl mx-auto px-6 py-10 relative z-10">
+        <!-- Breadcrumb -->
+        <div class="mb-6 flex items-center gap-2 text-[#d4c5ac] text-sm font-medium">
+          <a href="./products.html" class="hover:text-[#ffd278] transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            <span>بازگشت به منو</span>
+          </a>
+          <span>/</span>
+          <span id="pd-breadcrumb-name" class="text-[#e2e2e2]">برگر دوبل فاخر ترافل</span>
+        </div>
+
+        <!-- Product Hero Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Gallery -->
+          <div class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24">
+            <div
+              id="pd-main-image"
+              class="relative w-full h-[380px] md:h-[480px] rounded-xl overflow-hidden bg-[#1a1c1c] border border-[#504533]/35 shadow-2xl group"
+            ></div>
+            <div id="pd-thumbnails" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Details & Customizer -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div>
+              <div id="pd-meta" class="flex items-center gap-2 text-xs text-[#d4c5ac] mb-3"></div>
+              <h1 id="pd-title" class="text-3xl md:text-4xl font-bold text-[#e2e2e2] mb-2"></h1>
+              <p id="pd-desc" class="text-[#d4c5ac] text-sm md:text-base leading-relaxed mb-4"></p>
+              <div id="pd-price" class="text-2xl md:text-3xl font-bold text-[#ffd278] tabular-nums"></div>
+            </div>
+
+            <div class="bg-[#1a1c1c] border border-[#504533]/25 p-4 rounded-xl backdrop-blur-md">
+              <h3 class="text-base font-bold text-[#e2e2e2] mb-2 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#ffd278]">restaurant</span>
+                <span>ترکیبات اصلی</span>
+              </h3>
+              <p id="pd-ingredients" class="text-[#d4c5ac] text-sm leading-relaxed"></p>
+            </div>
+
+            <div id="pd-options-wrap" class="flex flex-col gap-3"></div>
+            <div id="pd-addons-wrap" class="flex flex-col gap-3"></div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button
+                id="pd-add-btn"
+                type="button"
+                class="flex-1 py-4 px-6 bg-[#f0b209] text-[#402d00] text-base font-bold rounded-full hover:brightness-110 transition-all shadow-lg flex items-center justify-center gap-2.5 cursor-pointer tabular-nums"
+              ></button>
+              <a
+                href="./cart.html"
+                class="py-4 px-5 rounded-full glass-panel text-sm font-medium text-[#ffd278] hover:bg-[#282a2b] transition-colors whitespace-nowrap text-center flex items-center justify-center"
+              >
+                مشاهده سبد
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <section class="mt-20">
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+            <h2 class="text-2xl font-bold text-[#e2e2e2]">نظرات مشتریان و امتیازها</h2>
+            <button
+              id="pd-review-toggle"
+              type="button"
+              class="px-5 py-2.5 rounded-full border border-[#504533]/40 text-sm text-[#e2e2e2] hover:border-[#ffd278] transition-colors cursor-pointer"
+            >
+              ثبت نظر جدید
+            </button>
+          </div>
+
+          <form id="pd-review-form" class="hidden glass-panel-gold rounded-xl p-6 mb-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="pd-review-author" class="block text-xs text-[#d4c5ac] mb-1.5">نام شما</label>
+                <input
+                  id="pd-review-author"
+                  type="text"
+                  placeholder="مثال: امیرحسین رضایی"
+                  class="w-full bg-[#1a1c1c] border border-[#504533]/40 rounded-lg px-4 py-2.5 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278]"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-[#d4c5ac] mb-1.5">امتیاز شما</label>
+                <div id="pd-review-stars" class="flex items-center gap-2 py-1.5"></div>
+              </div>
+            </div>
+            <div>
+              <label for="pd-review-comment" class="block text-xs text-[#d4c5ac] mb-1.5">دیدگاه شما</label>
+              <textarea
+                id="pd-review-comment"
+                rows="3"
+                placeholder="تجربه خود از طعم و کیفیت این محصول را بنویسید..."
+                class="w-full bg-[#1a1c1c] border border-[#504533]/40 rounded-lg px-4 py-2.5 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278]"
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="px-6 py-2.5 rounded-full bg-[#f0b209] text-[#402d00] font-bold text-sm cursor-pointer"
+            >
+              ثبت دیدگاه
+            </button>
+          </form>
+
+          <div id="pd-reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- Related Products -->
+        <section class="mt-20">
+          <h2 class="text-2xl font-bold text-[#e2e2e2] mb-6">محصولات مرتبط مشابه</h2>
+          <div id="pd-related-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="yumzi-footer"></div>
+  </body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html class="dark" dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <title>منوی اختصاصی و محصولات — YUMZI / یامزی</title>
+    <meta
+      name="description"
+      content="منوی کامل فست‌فود یامزی: برگرهای گورمه، پیتزا، ساندویچ، پیش‌غذا، مرغ و استریپس، نوشیدنی، دسر و کمبوها."
+    />
+    <meta property="og:title" content="منوی اختصاصی و محصولات — YUMZI / یامزی" />
+    <meta
+      property="og:description"
+      content="منوی کامل فست‌فود یامزی: برگرهای گورمه، پیتزا، ساندویچ، پیش‌غذا، مرغ و استریپس، نوشیدنی، دسر و کمبوها."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script defer src="./assets/js/catalog.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body
+    data-page="products"
+    class="bg-[#0b0d0d] text-[#e2e2e2] antialiased selection:bg-[#f0b209] selection:text-[#261900] min-h-screen flex flex-col"
+  >
+    <div id="yumzi-navbar"></div>
+
+    <main class="max-w-7xl w-full mx-auto px-6 py-10 flex-grow">
+      <!-- Hero Header -->
+      <div class="relative overflow-hidden rounded-2xl bg-[#1a1c1c] p-6 md:p-10 mb-8 border border-[#504533]/25 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#e2d1ff]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#f0b209]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-xl w-full space-y-5">
+          <h1 class="text-3xl md:text-5xl font-bold text-[#e2e2e2]">منوی اختصاصی یامزی</h1>
+          <p class="text-[#d4c5ac] text-base leading-relaxed">
+            تجربه‌ای بی‌نظیر از طعم‌های اصیل فست‌فود با بالاترین استانداردهای آشپزی مدرن، مواد اولیه ارگانیک و تکنولوژی پخت پیشرفته.
+          </p>
+
+          <!-- Search & Filter Bar -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-grow">
+              <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9c8f79] text-xl">
+                search
+              </span>
+              <input
+                id="menu-search-input"
+                type="text"
+                placeholder="جستجوی برگر، پیتزا، نوشیدنی..."
+                class="w-full bg-[#1e2020] border border-[#504533]/40 rounded-lg pr-11 pl-4 py-3 text-sm text-[#e2e2e2] placeholder:text-[#9c8f79] focus:outline-none focus:border-[#ffd278] transition-colors"
+              />
+            </div>
+            <button
+              id="menu-filter-toggle"
+              type="button"
+              class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-[#1e2020] border-[#504533]/40 text-[#e2e2e2] hover:border-[#ffd278]"
+            >
+              <span class="material-symbols-outlined text-lg">tune</span>
+              <span>فیلتر پیشرفته</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-full md:w-1/2 h-72 rounded-xl overflow-hidden shadow-2xl border border-[#504533]/25 bg-[#1e2020]">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq2m0FaG6tUWL2NxcYrluXX4TgeSyazxV3_-VIEU3E0BqPDKhPOvchdsIQ56OHd2uCu5krOt_o49GvFoMt7xru1fgsV77ygIIgtL7_W6PHfK6CtFmNrw122ioyeo62yby5Jz8SCTUJzjQMGZWGEhMvlj2TjWz7Wp8hvebZ_0beYwegJnMzVZZsiOg-RaSqLPtcjbZ-6uaC83w6s5GzDruh_hOvIY2ylrZHYfYTS74"
+            alt="منوی اختصاصی یامزی"
+            referrerpolicy="no-referrer"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- Collapsible Advanced Filters Panel -->
+      <div
+        id="menu-filter-panel"
+        class="hidden glass-panel rounded-xl p-5 mb-8 grid-cols-1 md:grid-cols-3 gap-6 items-center border border-[#ffd278]/25"
+      >
+        <div>
+          <label for="menu-sort-select" class="block text-xs text-[#d4c5ac] mb-2">مرتب‌سازی بر اساس</label>
+          <select
+            id="menu-sort-select"
+            class="w-full bg-[#1e2020] border border-[#504533]/40 rounded-lg px-3.5 py-2.5 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278]"
+          >
+            <option value="popular">محبوب‌ترین‌ها</option>
+            <option value="price-asc">ارزان‌ترین به گران‌ترین</option>
+            <option value="price-desc">گران‌ترین به ارزان‌ترین</option>
+            <option value="calories-asc">کم‌کالری‌ترین</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="menu-calories-label" for="menu-calories-range" class="block text-xs text-[#d4c5ac] mb-2 tabular-nums">
+            سقف کالری: تا ۲۵۰۰ کیلوکالری
+          </label>
+          <input
+            id="menu-calories-range"
+            type="range"
+            min="200"
+            max="2500"
+            step="50"
+            value="2500"
+            class="w-full accent-[#f0b209] cursor-pointer"
+          />
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <label class="flex items-center gap-2.5 cursor-pointer text-sm text-[#e2e2e2]">
+            <input
+              id="menu-spicy-checkbox"
+              type="checkbox"
+              class="w-4 h-4 rounded accent-[#f0b209]"
+            />
+            <span>فقط غذاهای تند و اسپایسی</span>
+          </label>
+          <button
+            id="menu-reset-filters"
+            type="button"
+            class="text-xs text-[#ffd278] hover:underline cursor-pointer whitespace-nowrap"
+          >
+            بازنشانی
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="menu-category-tabs" class="flex items-center gap-3 overflow-x-auto pb-3 mb-8 scrollbar-none"></div>
+
+      <!-- Products Grid -->
+      <div id="menu-products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <div id="yumzi-footer"></div>
+  </body>
+</html>

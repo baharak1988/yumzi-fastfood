@@ -1,0 +1,255 @@
+<!doctype html>
+<html class="dark" dir="rtl" lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <title>تماس با ما و پشتیبانی — YUMZI / یامزی</title>
+    <meta
+      name="description"
+      content="پشتیبانی ۲۴ ساعته، ربات تلگرام، ارسال تیکت و نقشه موقعیت شعب حضوری یامزی در تهران."
+    />
+    <meta property="og:title" content="تماس با ما و پشتیبانی — YUMZI / یامزی" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script defer src="./assets/js/catalog.js"></script>
+    <script defer src="./assets/js/app.js"></script>
+  </head>
+  <body
+    data-page="contact"
+    class="bg-[#0b0d0d] text-[#e2e2e2] antialiased selection:bg-[#f0b209] selection:text-[#261900] min-h-screen flex flex-col"
+  >
+    <div id="yumzi-navbar"></div>
+
+    <div class="relative overflow-hidden flex-grow">
+      <div class="pointer-events-none absolute top-10 left-20 w-80 h-80 bg-[#3a1078]/20 rounded-full blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-10 right-20 w-80 h-80 bg-[#f0b209]/10 rounded-full blur-3xl"></div>
+
+      <main class="flex-grow w-full max-w-7xl mx-auto px-6 py-10 space-y-10 relative z-10">
+        <header class="space-y-3 max-w-2xl">
+          <h1 class="text-3xl md:text-5xl font-extrabold text-[#e2e2e2]">پشتیبانی و ارتباط با مشتریان</h1>
+          <p class="text-sm md:text-base text-[#d4c5ac]">
+            تجربه‌ای بی‌نقص از ارتباط دیجیتال و فست‌فود پریمیوم. تیم پشتیبانی ما ۲۴ ساعته در کنار شماست.
+          </p>
+        </header>
+
+        <!-- Telegram Bot Banner -->
+        <section class="glass-panel rounded-xl p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 border border-[#ffd278]/25">
+          <div class="absolute -right-20 -top-20 w-60 h-60 bg-[#ffd278]/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="space-y-2 text-right z-10">
+            <div class="flex items-center gap-2 text-[#ffd278] text-sm font-medium">
+              <span class="material-symbols-outlined material-symbols-filled">smart_toy</span>
+              <span>دستیار هوشمند تلگرام</span>
+            </div>
+            <h2 class="text-lg font-bold text-[#e2e2e2]">ربات سفارش‌گذاری و پشتیبانی آنلاین یامزی</h2>
+            <p class="text-sm text-[#d4c5ac] max-w-xl">
+              سفارش سریع، پیگیری لحظه‌ای وضعیت ارسال و ارتباط مستقیم با سرآشپز از طریق ربات تلگرام اختصاصی ما امکان‌پذیر است.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-open-telegram
+            class="z-10 px-6 py-3 rounded-full bg-[#f0b209] text-[#402d00] text-sm flex items-center gap-2 hover:brightness-110 transition-all shadow-lg whitespace-nowrap font-bold cursor-pointer shrink-0"
+          >
+            <span class="material-symbols-outlined">qr_code_2</span>
+            <span>ورود به ربات تلگرام</span>
+          </button>
+        </section>
+
+        <!-- Support Form & Contact Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7">
+            <div class="glass-panel rounded-xl p-6 md:p-8 space-y-6 h-full flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-[#e2e2e2] mb-2 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[#ffd278]">edit_square</span>
+                  <span>ارسال پیام، انتقاد یا پیشنهاد</span>
+                </h3>
+                <p class="text-sm text-[#d4c5ac] mb-6">
+                  نظرات شما در کیفیت خدمات لوکس یامزی تاثیر مستقیم دارد. فرم زیر را تکمیل کنید تا کارشناسان ما در سریع‌ترین زمان با شما تماس بگیرند.
+                </p>
+
+                <div
+                  id="contact-ticket-banner"
+                  class="hidden mb-6 p-4 rounded-xl bg-[#f0b209]/15 border border-[#ffd278]/40 items-center justify-between gap-4"
+                ></div>
+
+                <form id="contact-support-form" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                      <label for="contact-name" class="block text-xs text-[#d4c5ac]">نام و نام خانوادگی</label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        placeholder="مثال: کوروش کبیر"
+                        class="w-full bg-[#1a1c1c] border border-[#504533]/35 rounded-lg px-4 py-3 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278] transition-colors"
+                      />
+                    </div>
+                    <div class="space-y-1.5">
+                      <label for="contact-phone" class="block text-xs text-[#d4c5ac]">شماره تماس</label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        required
+                        dir="ltr"
+                        placeholder="09123456789"
+                        class="w-full bg-[#1a1c1c] border border-[#504533]/35 rounded-lg px-4 py-3 text-sm text-[#e2e2e2] text-right focus:outline-none focus:border-[#ffd278] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="contact-subject" class="block text-xs text-[#d4c5ac]">موضوع ارتباط</label>
+                    <select
+                      id="contact-subject"
+                      class="w-full bg-[#1a1c1c] border border-[#504533]/35 rounded-lg px-4 py-3 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278] transition-colors"
+                    >
+                      <option value="پشتیبانی سفارشات آنلاین">پشتیبانی سفارشات آنلاین</option>
+                      <option value="انتقادات و پیشنهادات">انتقادات و پیشنهادات</option>
+                      <option value="رزرو میز در شعب">رزرو میز در شعب</option>
+                      <option value="همکاری و فرانچایز">همکاری و فرانچایز</option>
+                    </select>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <label for="contact-message" class="block text-xs text-[#d4c5ac]">متن پیام</label>
+                    <textarea
+                      id="contact-message"
+                      rows="4"
+                      required
+                      placeholder="پیام خود را بنویسید..."
+                      class="w-full bg-[#1a1c1c] border border-[#504533]/35 rounded-lg px-4 py-3 text-sm text-[#e2e2e2] focus:outline-none focus:border-[#ffd278] transition-colors"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-full bg-[#f0b209] text-[#402d00] text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-lg font-bold cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-base">send</span>
+                    <span>ارسال پیام به مدیریت</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="glass-panel rounded-xl p-6 space-y-5">
+              <h3 class="text-lg font-bold text-[#e2e2e2] flex items-center gap-2 border-b border-[#504533]/25 pb-4">
+                <span class="material-symbols-outlined text-[#ffd278]">hub</span>
+                <span>راه‌های ارتباطی مستقیم</span>
+              </h3>
+
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-4">
+                  <div class="p-3 rounded-lg bg-[#282a2b] text-[#ffd278] shrink-0">
+                    <span class="material-symbols-outlined">call</span>
+                  </div>
+                  <div>
+                    <span class="text-[#d4c5ac] block text-xs">مرکز تماس تلفنی (ویژه VIP)</span>
+                    <a
+                      dir="ltr"
+                      href="tel:02191000000"
+                      class="font-bold text-[#e2e2e2] hover:text-[#ffd278] transition-colors text-base inline-block mt-0.5 tabular-nums"
+                    >
+                      021 - 9100 0000
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="p-3 rounded-lg bg-[#282a2b] text-[#ffd278] shrink-0">
+                    <span class="material-symbols-outlined">mail</span>
+                  </div>
+                  <div>
+                    <span class="text-[#d4c5ac] block text-xs">پست الکترونیک رسمی</span>
+                    <a
+                      dir="ltr"
+                      href="mailto:support@yumzi.luxury"
+                      class="font-bold text-[#e2e2e2] hover:text-[#ffd278] transition-colors inline-block mt-0.5"
+                    >
+                      support@yumzi.luxury
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="p-3 rounded-lg bg-[#282a2b] text-[#ffd278] shrink-0">
+                    <span class="material-symbols-outlined">schedule</span>
+                  </div>
+                  <div>
+                    <span class="text-[#d4c5ac] block text-xs">ساعات پاسخگویی</span>
+                    <p class="font-bold text-[#e2e2e2] mt-0.5">همه‌روزه از ساعت ۱۱:۰۰ الی ۲۳:۳۰</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-xl p-6 space-y-4">
+              <h3 class="text-lg font-bold text-[#e2e2e2] flex items-center gap-2 border-b border-[#504533]/25 pb-4">
+                <span class="material-symbols-outlined text-[#ffd278]">store</span>
+                <span>شعب حضوری (Luxury Lounges)</span>
+              </h3>
+              <div id="contact-branches-list" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Graphic Section -->
+        <section class="glass-panel rounded-xl p-6 md:p-8 space-y-4">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#504533]/25 pb-4">
+            <div>
+              <h3 class="text-lg font-bold text-[#e2e2e2]">موقعیت جغرافیایی شعب در نقشه</h3>
+              <p class="text-sm text-[#d4c5ac]">
+                دسترسی سریع به موقعیت حضوری شعب یامزی از طریق سیستم ناوبری هوشمند
+              </p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-lg bg-[#ffd278]/10 text-[#ffd278] border border-[#ffd278]/25">
+              تهران، ایران
+            </span>
+          </div>
+
+          <div class="relative w-full h-80 rounded-xl overflow-hidden border border-[#504533]/35 group bg-[#1e2020]">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2x4aaW7D2GBi5wldJ1TIO89wDH4T7P8euSgrA3zl0E-WaVC0_RKxEpG8YM740lHepmr6XVoFQFcdEYnkRBYbTd-_onkIMEMWWsyhu4a6JZ2In7HoDGMetR5nKme8z9EnvEcT9XzKXw1kHVomReXX1seK0YxpMlQgcGtLtXeGdNyDLvjvADwit-X4VsdHJR5oYiRi2HP3dpXkqrV6_8jqZPxyAa5Vq4pVpw6kxzo8"
+              alt="نقشه موقعیت شعب یامزی در تهران"
+              referrerpolicy="no-referrer"
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#121414] via-transparent to-transparent opacity-70 pointer-events-none"></div>
+
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto glass-panel-gold p-4 rounded-xl flex items-center justify-between gap-4">
+              <div>
+                <span id="contact-route-name" class="text-xs text-[#d4c5ac] block"></span>
+                <span id="contact-route-address" class="font-bold text-[#e2e2e2] text-sm"></span>
+              </div>
+              <button
+                id="contact-navigate-btn"
+                type="button"
+                class="p-2.5 rounded-lg bg-[#f0b209] text-[#402d00] hover:brightness-110 cursor-pointer shrink-0"
+                aria-label="مسیریابی"
+              >
+                <span class="material-symbols-outlined">near_me</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="yumzi-footer"></div>
+  </body>
+</html>
