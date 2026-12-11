@@ -73,8 +73,8 @@
       badge: 'پرفروش‌ترین برگر سال',
       rating: 4.9,
       reviewCount: 214,
-      image: './assets/images/hero-burger.png',
-      gallery: ['./assets/images/hero-burger.png', GALLERY_TRUFFLE_2, GALLERY_TRUFFLE_3],
+      image: './assets/hero-burger.png',
+      gallery: ['./assets/hero-burger.png', GALLERY_TRUFFLE_2, GALLERY_TRUFFLE_3],
       optionGroup: {
         label: 'انتخاب نوع نان',
         options: [

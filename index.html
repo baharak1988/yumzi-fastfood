@@ -28,6 +28,7 @@
     />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="./assets/js/tailwind-config.js"></script>
+    <link rel="preload" as="image" href="/assets/hero-frames/frame_001.webp" />
     <link rel="stylesheet" href="./assets/css/styles.css" />
     <script defer src="./assets/js/catalog.js"></script>
     <script defer src="./assets/js/app.js"></script>
@@ -38,66 +39,91 @@
   >
     <div id="yumzi-navbar"></div>
 
-    <div class="relative overflow-hidden flex-grow">
-      <!-- Hero Section -->
-      <header class="relative bg-gradient-to-b from-[#010101] via-[#030404] to-[#0b0d0d] pt-6 lg:pt-10 pb-12 lg:pb-16">
-        <div class="pointer-events-none absolute top-6 right-10 w-[380px] h-[380px] rounded-full bg-[#3a1078]/20 blur-[100px]"></div>
-
-        <div class="relative px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <div class="lg:col-span-6 order-2 lg:order-1 flex flex-col items-center text-center lg:items-start lg:text-right z-10 space-y-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-[#ffd278] text-xs font-medium">
-              <span class="material-symbols-outlined material-symbols-filled text-sm">bolt</span>
-              <span>نسل جدید فست‌فود لایف‌استایل</span>
+    <div class="relative overflow-x-clip flex-grow">
+      <!-- Edge-to-Edge 3D Scroll-Driven Video Hero Section -->
+      <header id="hero-scroll-section" class="relative w-full h-[270vh] md:h-[310vh] bg-[#010101]">
+        <div
+          id="hero-sticky-viewport"
+          class="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#010101]"
+        >
+          <!-- 3D Perspective Video Canvas Stage (100% Edge-to-Edge) -->
+          <div class="hero-3d-viewport absolute inset-0 w-full h-full overflow-hidden">
+            <div id="hero-3d-stage" class="hero-3d-stage absolute inset-0 w-full h-full">
+              <img
+                id="hero-poster-frame"
+                src="/assets/hero-frames/frame_001.webp"
+                alt="برگر ویژه آتشین یامزی"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+              />
+              <canvas
+                id="hero-video-canvas"
+                aria-label="نمایش تعاملی سه‌بعدی برگر یامزی با اسکرول"
+                class="relative z-[1] w-full h-full block pointer-events-none"
+              ></canvas>
             </div>
+          </div>
 
-            <h1 class="w-full text-center lg:text-right text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#e2e2e2] tracking-tight leading-[1.2] text-balance">
-              غذای خوشمزه، <span class="text-[#ffd278]">حال خوب</span>
-            </h1>
+          <!-- Seamless Bottom Edge Transition Only (No darkening over the video) -->
+          <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24 z-[2] bg-gradient-to-t from-[#0b0d0d] to-transparent"></div>
 
-            <p class="text-base md:text-lg text-[#d4c5ac] max-w-2xl leading-relaxed">
-              «به دنیای خوشمزه یامزی خوش اومدی! جایی که طعم‌های هیجان‌انگیز، برگرهای جذاب و لحظه‌های خوشمزه کنار هم جمع شدن. انتخاب کن، سفارش بده و از هر لقمه لذت ببر!»
-            </p>
+          <!-- Crisp Foreground Hero Content (outside 3D perspective so text is never blurred) -->
+          <div
+            id="hero-overlay-content"
+            class="relative z-10 max-w-7xl mx-auto h-full px-7 sm:px-12 lg:px-16 pt-24 pb-16 lg:pb-12 flex flex-col justify-end lg:justify-center pointer-events-none"
+          >
+            <div class="max-w-md xl:max-w-lg space-y-4 md:space-y-5 text-center lg:text-right mx-auto lg:mx-0 pointer-events-auto">
+              <p class="text-xs md:text-sm font-semibold text-[#ffd278] tracking-wide">
+                نسل جدید فست‌فود لایف‌استایل · یامزی
+              </p>
 
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <a
-                href="./order.html"
-                class="px-7 py-3.5 rounded-full bg-[#f0b209] text-[#402d00] text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#f0b209]/20 flex items-center gap-2"
-              >
-                <span>سفارش بده</span>
-                <span class="material-symbols-outlined text-base">arrow_back</span>
-              </a>
-              <a
-                href="./products.html"
-                class="px-7 py-3.5 rounded-full glass-panel text-[#e2e2e2] text-sm font-medium hover:bg-[#38393a] transition-all"
-              >
-                مشاهده منو
-              </a>
-            </div>
+              <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#e2e2e2] tracking-tight leading-[1.2] text-balance">
+                غذای خوشمزه، <span class="text-[#ffd278]">حال خوب</span>
+              </h1>
 
-            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#504533]/25 w-full mt-4">
-              <div>
-                <div class="text-xl md:text-2xl text-[#f0b209] font-bold tabular-nums">+۱۵ هزار</div>
-                <div class="text-xs text-[#d4c5ac] mt-1">مشتری وفادار</div>
+              <p class="text-sm md:text-base text-[#d4c5ac] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                به دنیای خوشمزه یامزی خوش آمدی؛ جایی که طعم‌های هیجان‌انگیز، برگرهای دست‌ساز و لحظه‌های ناب در کنار هم جمع شده‌اند.
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
+                <a
+                  href="./order.html"
+                  class="px-7 py-3.5 rounded-full bg-[#f0b209] text-[#402d00] text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#f0b209]/25 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                >
+                  <span>سفارش بده</span>
+                  <span class="material-symbols-outlined text-base">arrow_back</span>
+                </a>
+                <a
+                  href="./products.html"
+                  class="px-7 py-3.5 rounded-full glass-panel text-[#e2e2e2] text-sm font-medium hover:bg-[#38393a] transition-all whitespace-nowrap shrink-0"
+                >
+                  مشاهده منو
+                </a>
               </div>
-              <div>
-                <div class="text-xl md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۵ دقیقه</div>
-                <div class="text-xs text-[#d4c5ac] mt-1">میانگین ارسال</div>
-              </div>
-              <div>
-                <div class="text-xl md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۰۰٪</div>
-                <div class="text-xs text-[#d4c5ac] mt-1">طعم ارگانیک</div>
+
+              <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-5 border-t border-white/15 w-full mt-2">
+                <div>
+                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">+۱۵ هزار</div>
+                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">مشتری وفادار</div>
+                </div>
+                <div>
+                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۵ دقیقه</div>
+                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">میانگین ارسال</div>
+                </div>
+                <div>
+                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۰۰٪</div>
+                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">طعم ارگانیک</div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Transparent PNG Hero Burger (first on mobile, enlarged on desktop, no frame/text) -->
-          <div class="lg:col-span-6 order-1 lg:order-2 relative flex justify-center items-center py-2">
-            <div class="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#f0b209]/14 blur-3xl"></div>
-            <img
-              src="./assets/hero-burger.png"
-              alt="برگر مگاترون یامزی"
-              class="relative z-10 w-full max-w-md sm:max-w-lg lg:w-[122%] lg:max-w-none h-auto object-contain select-none pointer-events-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.75)]"
-            />
+          <!-- Initial Scroll Cue -->
+          <div
+            id="hero-scroll-cue"
+            class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-xs text-[#d4c5ac]/90"
+          >
+            <span class="whitespace-nowrap">برای تجربه سه‌بعدی اسکرول کنید</span>
+            <span class="material-symbols-outlined text-lg text-[#ffd278] animate-scroll-cue">keyboard_arrow_down</span>
           </div>
         </div>
       </header>

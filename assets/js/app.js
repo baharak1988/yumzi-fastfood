@@ -370,8 +370,15 @@
       })
       .join('');
 
+    var navPositionClass =
+      activePage === 'home'
+        ? 'fixed top-0 left-0 right-0 bg-[#0b0d0d]/55 border-white/10'
+        : 'sticky top-0 bg-[#121414]/80 border-[#504533]/25';
+
     root.innerHTML =
-      '<header class="sticky top-0 w-full z-50 bg-[#121414]/80 backdrop-blur-md border-b border-[#504533]/25 shadow-lg">' +
+      '<header class="' +
+      navPositionClass +
+      ' w-full z-50 backdrop-blur-md border-b shadow-lg transition-colors duration-300">' +
       '<div class="flex justify-between items-center w-full px-4 sm:px-6 py-3 sm:py-3.5 max-w-7xl mx-auto gap-2 sm:gap-4 md:gap-8">' +
       '<a href="./index.html" aria-label="صفحه اصلی یامزی" class="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd278] rounded-xl px-1 py-0.5 hover:opacity-95 transition-opacity">' +
       renderBrandLogo({ size: 'md', variant: 'full', showSubtitle: true }) +
@@ -738,7 +745,314 @@
 
   // ===================== PAGE CONTROLLERS =====================
 
+  function initHero3DScrollVideo() {
+    var section = document.getElementById('hero-scroll-section');
+    var viewport = document.getElementById('hero-sticky-viewport');
+    var stage = document.getElementById('hero-3d-stage');
+    var canvas = document.getElementById('hero-video-canvas');
+    var poster = document.getElementById('hero-poster-frame');
+    var overlay = document.getElementById('hero-overlay-content');
+    var scrollCue = document.getElementById('hero-scroll-cue');
+    if (!section || !viewport || !stage || !canvas) return;
+
+    var ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
+    if (!ctx) return;
+
+    var TOTAL_FRAMES = 239;
+    var frames = new Array(TOTAL_FRAMES);
+    var ready = new Array(TOTAL_FRAMES).fill(false);
+    var loading = new Array(TOTAL_FRAMES).fill(false);
+    var reducedMotion =
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var targetProgress = 0;
+    var renderedProgress = 0;
+    var targetTiltX = 0;
+    var targetTiltY = 0;
+    var currentTiltX = 0;
+    var currentTiltY = 0;
+    var rafId = null;
+    var lastDrawnSignature = '';
+    var canvasW = 0;
+    var canvasH = 0;
+
+    function clamp(v, min, max) {
+      return v < min ? min : v > max ? max : v;
+    }
+
+    function frameUrl(index) {
+      var num = String(index + 1);
+      while (num.length < 3) num = '0' + num;
+      return '/assets/hero-frames/frame_' + num + '.webp';
+    }
+
+    function loadSingleFrame(index) {
+      if (index < 0 || index >= TOTAL_FRAMES || ready[index] || loading[index]) {
+        return Promise.resolve();
+      }
+      loading[index] = true;
+      return new Promise(function (resolve) {
+        var img = new Image();
+        img.decoding = 'async';
+        img.src = frameUrl(index);
+        frames[index] = img;
+
+        function markReady() {
+          ready[index] = true;
+          if (index === 0 && poster) {
+            poster.style.display = 'none';
+          }
+          scheduleRender();
+          resolve();
+        }
+
+        img.onload = function () {
+          if (typeof img.decode === 'function') {
+            img.decode().then(markReady).catch(markReady);
+          } else {
+            markReady();
+          }
+        };
+        img.onerror = function () {
+          resolve();
+        };
+      });
+    }
+
+    function preloadAllFrames() {
+      loadSingleFrame(0).then(function () {
+        var coarse = [];
+        for (var i = 8; i < TOTAL_FRAMES; i += 8) {
+          coarse.push(i);
+        }
+        Promise.all(coarse.map(loadSingleFrame)).then(function () {
+          var queue = [];
+          for (var j = 1; j < TOTAL_FRAMES; j++) {
+            if (!ready[j] && !loading[j]) queue.push(j);
+          }
+          var cursor = 0;
+          function nextBatch() {
+            if (cursor >= queue.length) return;
+            var batch = queue.slice(cursor, cursor + 6);
+            cursor += 6;
+            Promise.all(batch.map(loadSingleFrame)).then(nextBatch);
+          }
+          nextBatch();
+        });
+      });
+    }
+
+    function resizeCanvas() {
+      var dpr = Math.min(global.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.floor(viewport.clientWidth * dpr));
+      var h = Math.max(1, Math.floor(viewport.clientHeight * dpr));
+      if (w !== canvasW || h !== canvasH) {
+        canvasW = w;
+        canvasH = h;
+        canvas.width = w;
+        canvas.height = h;
+        lastDrawnSignature = '';
+        scheduleRender();
+      }
+    }
+
+    function drawFrameZoomedOut(img, isDesktop) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+      var iw = img.naturalWidth;
+      var ih = img.naturalHeight;
+      var scale = isDesktop
+        ? Math.max(canvasW / iw, canvasH / ih) * 0.84
+        : Math.max((canvasW * 1.15) / iw, (canvasH * 0.52) / ih);
+      var dw = iw * scale;
+      var dh = ih * scale;
+      var dx = isDesktop
+        ? Math.round((canvasW - dw) * 0.5 - canvasW * 0.14)
+        : Math.round((canvasW - dw) * 0.5);
+      var dy = isDesktop ? Math.round((canvasH - dh) * 0.56) : Math.round(canvasH * 0.1);
+
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#010101';
+      ctx.fillRect(0, 0, canvasW, canvasH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, dx, dy, dw, dh);
+
+      // Ultra-soft feather into exact studio black (#010101) so there is zero visible box edge
+      var rightEdge = dx + dw;
+      if (isDesktop && rightEdge < canvasW + 8) {
+        var fadeX = Math.max(160, dw * 0.24);
+        var gradRight = ctx.createLinearGradient(rightEdge - fadeX, 0, rightEdge, 0);
+        gradRight.addColorStop(0, 'rgba(1, 1, 1, 0)');
+        gradRight.addColorStop(1, 'rgba(1, 1, 1, 1)');
+        ctx.fillStyle = gradRight;
+        ctx.fillRect(rightEdge - fadeX, 0, canvasW - (rightEdge - fadeX), canvasH);
+      }
+
+      if (isDesktop && dx > 0) {
+        var fadeL = Math.max(80, dw * 0.1);
+        var gradLeft = ctx.createLinearGradient(dx, 0, dx + fadeL, 0);
+        gradLeft.addColorStop(0, 'rgba(1, 1, 1, 1)');
+        gradLeft.addColorStop(1, 'rgba(1, 1, 1, 0)');
+        ctx.fillStyle = gradLeft;
+        ctx.fillRect(dx - 2, 0, fadeL + 2, canvasH);
+      }
+
+      var fadeTop = Math.max(36, dh * 0.12);
+      if (dy > 0) {
+        var gradTop = ctx.createLinearGradient(0, dy, 0, dy + fadeTop);
+        gradTop.addColorStop(0, 'rgba(1, 1, 1, 1)');
+        gradTop.addColorStop(1, 'rgba(1, 1, 1, 0)');
+        ctx.fillStyle = gradTop;
+        ctx.fillRect(0, dy - 2, canvasW, fadeTop + 2);
+      }
+
+      var bottomEdge = dy + dh;
+      if (bottomEdge < canvasH + 8) {
+        var fadeBottom = Math.max(50, dh * 0.16);
+        var gradBottom = ctx.createLinearGradient(0, bottomEdge - fadeBottom, 0, bottomEdge);
+        gradBottom.addColorStop(0, 'rgba(1, 1, 1, 0)');
+        gradBottom.addColorStop(1, 'rgba(1, 1, 1, 1)');
+        ctx.fillStyle = gradBottom;
+        ctx.fillRect(0, bottomEdge - fadeBottom, canvasW, canvasH - (bottomEdge - fadeBottom));
+      }
+    }
+
+    function findClosestReady(targetIdx) {
+      if (ready[targetIdx]) return targetIdx;
+      for (var d = 1; d < TOTAL_FRAMES; d++) {
+        var prev = targetIdx - d;
+        if (prev >= 0 && ready[prev]) return prev;
+        var next = targetIdx + d;
+        if (next < TOTAL_FRAMES && ready[next]) return next;
+      }
+      return -1;
+    }
+
+    function renderFrameAnd3D(p) {
+      var targetIdx = Math.round(clamp(p, 0, 1) * (TOTAL_FRAMES - 1));
+      var isDesktop = global.innerWidth >= 1024;
+      var readyIdx = findClosestReady(targetIdx);
+      var sig = readyIdx + ':' + (isDesktop ? 1 : 0);
+
+      if (readyIdx !== -1 && sig !== lastDrawnSignature) {
+        drawFrameZoomedOut(frames[readyIdx], isDesktop);
+        lastDrawnSignature = sig;
+      }
+
+      if (!reducedMotion) {
+        var scrollRotX = Math.sin(p * Math.PI) * 4.2 - p * 1.2;
+        var scrollRotY = Math.sin(p * Math.PI * 2) * -3.0;
+        var scrollScale = 1.0 + Math.sin(p * Math.PI) * 0.035;
+        var scrollZ = Math.sin(p * Math.PI) * 20;
+        stage.style.transform =
+          'translate3d(0, 0, ' +
+          scrollZ.toFixed(2) +
+          'px) rotateX(' +
+          (scrollRotX + currentTiltX).toFixed(2) +
+          'deg) rotateY(' +
+          (scrollRotY + currentTiltY).toFixed(2) +
+          'deg) scale(' +
+          scrollScale.toFixed(4) +
+          ')';
+      } else {
+        stage.style.transform = 'none';
+      }
+
+      if (overlay) {
+        overlay.style.opacity = '1';
+        overlay.style.pointerEvents = 'auto';
+        overlay.style.transform = 'none';
+      }
+
+      if (scrollCue) {
+        var cueOpacity = 1 - clamp(p / 0.05, 0, 1);
+        scrollCue.style.opacity = String(cueOpacity);
+      }
+    }
+
+    function tick() {
+      rafId = null;
+      if (reducedMotion) {
+        renderedProgress = targetProgress;
+        currentTiltX = 0;
+        currentTiltY = 0;
+        renderFrameAnd3D(renderedProgress);
+        return;
+      }
+
+      var diffP = targetProgress - renderedProgress;
+      var diffX = targetTiltX - currentTiltX;
+      var diffY = targetTiltY - currentTiltY;
+
+      renderedProgress += diffP * 0.14;
+      currentTiltX += diffX * 0.1;
+      currentTiltY += diffY * 0.1;
+
+      if (Math.abs(diffP) < 0.0003) renderedProgress = targetProgress;
+      if (Math.abs(diffX) < 0.005) currentTiltX = targetTiltX;
+      if (Math.abs(diffY) < 0.005) currentTiltY = targetTiltY;
+
+      renderFrameAnd3D(renderedProgress);
+
+      if (
+        renderedProgress !== targetProgress ||
+        currentTiltX !== targetTiltX ||
+        currentTiltY !== targetTiltY
+      ) {
+        rafId = global.requestAnimationFrame(tick);
+      }
+    }
+
+    function scheduleRender() {
+      if (rafId === null) {
+        rafId = global.requestAnimationFrame(tick);
+      }
+    }
+
+    function updateScrollProgress() {
+      var rect = section.getBoundingClientRect();
+      var maxScroll = Math.max(1, section.offsetHeight - global.innerHeight);
+      targetProgress = clamp(-rect.top / maxScroll, 0, 1);
+      scheduleRender();
+    }
+
+    if (!reducedMotion) {
+      viewport.addEventListener(
+        'pointermove',
+        function (e) {
+          if (e.pointerType === 'touch') return;
+          targetTiltX = (e.clientY / Math.max(1, global.innerHeight) - 0.5) * -4.2;
+          targetTiltY = (e.clientX / Math.max(1, global.innerWidth) - 0.5) * 5.2;
+          scheduleRender();
+        },
+        { passive: true }
+      );
+      viewport.addEventListener(
+        'pointerleave',
+        function () {
+          targetTiltX = 0;
+          targetTiltY = 0;
+          scheduleRender();
+        },
+        { passive: true }
+      );
+    }
+
+    global.addEventListener('scroll', updateScrollProgress, { passive: true });
+    global.addEventListener('resize', function () {
+      resizeCanvas();
+      updateScrollProgress();
+    });
+
+    resizeCanvas();
+    updateScrollProgress();
+    renderFrameAnd3D(0);
+    preloadAllFrames();
+  }
+
   function initHomePage() {
+    initHero3DScrollVideo();
+
     var categoriesEl = document.getElementById('home-categories-grid');
     if (categoriesEl) {
       categoriesEl.innerHTML = C.CATEGORIES.map(function (cat) {
