@@ -28,7 +28,7 @@
     />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="./assets/js/tailwind-config.js"></script>
-    <link rel="preload" as="image" href="/assets/hero-frames/frame_001.webp?v=2" />
+    <link rel="preload" as="image" href="./assets/hero-frames/frame_001.webp?v=2" />
     <link rel="stylesheet" href="./assets/css/styles.css" />
     <script defer src="./assets/js/catalog.js"></script>
     <script defer src="./assets/js/app.js"></script>
@@ -51,9 +51,9 @@
             <div id="hero-3d-stage" class="hero-3d-stage absolute inset-0 w-full h-full">
               <img
                 id="hero-poster-frame"
-                src="/assets/hero-frames/frame_001.webp?v=2"
+                src="./assets/hero-frames/frame_001.webp?v=2"
                 alt="برگر ویژه آتشین یامزی"
-                class="absolute inset-0 w-full h-full object-contain scale-[1.65] -translate-y-[5%] lg:w-[76%] lg:left-0 lg:right-auto lg:scale-100 lg:translate-y-0 lg:object-contain lg:object-[center_56%] pointer-events-none select-none"
+                class="absolute inset-0 w-full h-full object-contain scale-[1.52] -translate-y-[12%] lg:w-[76%] lg:left-0 lg:right-auto lg:scale-100 lg:translate-y-0 lg:object-contain lg:object-[center_56%] pointer-events-none select-none"
               />
               <canvas
                 id="hero-video-canvas"
@@ -69,55 +69,55 @@
           <!-- Mobile Readability Scrim (fades in only when mobile hero text reveals after scrolling video) -->
           <div
             id="hero-mobile-text-scrim"
-            class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[66%] z-[3] bg-gradient-to-t from-[#0b0d0d] via-[#0b0d0d]/85 to-transparent opacity-0"
+            class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[50%] z-[3] bg-gradient-to-t from-[#0b0d0d] via-[#0b0d0d]/85 to-transparent opacity-0"
           ></div>
 
           <!-- Crisp Foreground Hero Content (outside 3D perspective so text is never blurred) -->
           <div
             id="hero-overlay-content"
-            class="relative z-10 max-w-7xl mx-auto h-full px-7 sm:px-12 lg:px-16 pt-24 pb-16 lg:pb-12 flex flex-col justify-end lg:justify-center pointer-events-none opacity-0 lg:opacity-100"
+            class="relative z-10 max-w-7xl mx-auto h-full px-6 sm:px-12 lg:px-16 pt-20 lg:pt-24 pb-4 sm:pb-6 lg:pb-12 flex flex-col justify-end lg:justify-center pointer-events-none opacity-0 lg:opacity-100"
           >
-            <div class="max-w-md xl:max-w-lg space-y-4 md:space-y-5 text-center lg:text-right mx-auto lg:mx-0 pointer-events-auto">
-              <p class="text-xs md:text-sm font-semibold text-[#ffd278] tracking-wide">
+            <div class="max-w-md xl:max-w-lg space-y-2.5 sm:space-y-3.5 lg:space-y-5 text-center lg:text-right mx-auto lg:mx-0 pointer-events-auto">
+              <p class="text-[11px] sm:text-xs md:text-sm font-semibold text-[#ffd278] tracking-wide">
                 نسل جدید فست‌فود لایف‌استایل · یامزی
               </p>
 
-              <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#e2e2e2] tracking-tight leading-[1.2] text-balance">
+              <h1 class="text-[26px] sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#e2e2e2] tracking-tight leading-[1.2] text-balance">
                 غذای خوشمزه، <span class="text-[#ffd278]">حال خوب</span>
               </h1>
 
-              <p class="text-sm md:text-base text-[#d4c5ac] max-w-lg mx-auto lg:mx-0 leading-relaxed">
+              <p class="text-xs sm:text-sm md:text-base text-[#d4c5ac] max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 به دنیای خوشمزه یامزی خوش آمدی؛ جایی که طعم‌های هیجان‌انگیز، برگرهای دست‌ساز و لحظه‌های ناب در کنار هم جمع شده‌اند.
               </p>
 
-              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-4 pt-0.5 lg:pt-1">
                 <a
                   href="./order.html"
-                  class="px-7 py-3.5 rounded-full bg-[#f0b209] text-[#402d00] text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#f0b209]/25 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                  class="px-6 py-2.5 lg:px-7 lg:py-3.5 rounded-full bg-[#f0b209] text-[#402d00] text-xs sm:text-sm font-bold hover:brightness-110 transition-all shadow-lg shadow-[#f0b209]/25 inline-flex items-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <span>سفارش بده</span>
                   <span class="material-symbols-outlined text-base">arrow_back</span>
                 </a>
                 <a
                   href="./products.html"
-                  class="px-7 py-3.5 rounded-full glass-panel text-[#e2e2e2] text-sm font-medium hover:bg-[#38393a] transition-all whitespace-nowrap shrink-0"
+                  class="px-6 py-2.5 lg:px-7 lg:py-3.5 rounded-full glass-panel text-[#e2e2e2] text-xs sm:text-sm font-medium hover:bg-[#38393a] transition-all whitespace-nowrap shrink-0"
                 >
                   مشاهده منو
                 </a>
               </div>
 
-              <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-5 border-t border-white/15 w-full mt-2">
+              <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-3 sm:pt-4 lg:pt-5 border-t border-white/15 w-full mt-1 lg:mt-2">
                 <div>
-                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">+۱۵ هزار</div>
-                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">مشتری وفادار</div>
+                  <div class="text-base sm:text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">+۱۵ هزار</div>
+                  <div class="text-[10px] sm:text-xs text-[#d4c5ac] mt-0.5">مشتری وفادار</div>
                 </div>
                 <div>
-                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۵ دقیقه</div>
-                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">میانگین ارسال</div>
+                  <div class="text-base sm:text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۵ دقیقه</div>
+                  <div class="text-[10px] sm:text-xs text-[#d4c5ac] mt-0.5">میانگین ارسال</div>
                 </div>
                 <div>
-                  <div class="text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۰۰٪</div>
-                  <div class="text-[11px] sm:text-xs text-[#d4c5ac] mt-0.5">طعم ارگانیک</div>
+                  <div class="text-base sm:text-lg md:text-2xl text-[#f0b209] font-bold tabular-nums">۱۰۰٪</div>
+                  <div class="text-[10px] sm:text-xs text-[#d4c5ac] mt-0.5">طعم ارگانیک</div>
                 </div>
               </div>
             </div>

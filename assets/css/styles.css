@@ -165,12 +165,12 @@ body {
 /* ================= Rotating Pizza Showcase Banner ================= */
 .pizza-rotator-stage {
   --pizza-pie-size: clamp(185px, 48vw, 240px);
-  --pizza-ring-gap: 28px;
+  --pizza-ring-gap: 26px;
   --pizza-ring-size: calc(var(--pizza-pie-size) + var(--pizza-ring-gap) * 2);
-  --pizza-center-y: 79%;
+  --pizza-center-y: 68%;
   position: relative;
   width: 100%;
-  height: clamp(500px, calc(100dvh - 70px), 600px);
+  height: clamp(465px, calc(100dvh - 70px), 535px);
   overflow: hidden;
   color: #ffffff;
   background-color: #121414;

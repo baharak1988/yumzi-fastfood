@@ -426,8 +426,8 @@
       badge: 'پرطرفدار',
       rating: 4.9,
       reviewCount: 118,
-      image: './assets/images/philly_cheesesteak_sandwich_1796631656868.jpg',
-      gallery: ['./assets/images/philly_cheesesteak_sandwich_1796631656868.jpg'],
+      image: './assets/images/philly_cheesesteak_sandwich_1797104982426.jpg',
+      gallery: ['./assets/images/philly_cheesesteak_sandwich_1797104982426.jpg'],
       optionGroup: {
         label: 'انتخاب سس همراه',
         options: [
@@ -452,8 +452,8 @@
       categoryLabel: 'ساندویچ‌ها',
       rating: 4.8,
       reviewCount: 91,
-      image: './assets/images/club_avocado_sandwich_1796631688366.jpg',
-      gallery: ['./assets/images/club_avocado_sandwich_1796631688366.jpg'],
+      image: './assets/images/club_avocado_sandwich_1797104982426.jpg',
+      gallery: ['./assets/images/club_avocado_sandwich_1797104982426.jpg'],
       addons: [{ id: 'extra-avocado', name: 'آووکادو اضافه', price: 50000 }]
     },
     {
@@ -518,8 +518,8 @@
       badge: 'ترد و داغ',
       rating: 4.8,
       reviewCount: 109,
-      image: './assets/images/crispy_onion_rings_1796631657688.jpg',
-      gallery: ['./assets/images/crispy_onion_rings_1796631657688.jpg'],
+      image: './assets/images/crispy_onion_rings_1797104982426.jpg',
+      gallery: ['./assets/images/crispy_onion_rings_1797104982426.jpg'],
       addons: [{ id: 'chipotle-dip', name: 'سس چیپوتله اضافه', price: 25000 }]
     },
     {
@@ -534,8 +534,8 @@
       categoryLabel: 'پیش‌غذا و سالاد',
       rating: 4.8,
       reviewCount: 86,
-      image: './assets/images/caesar_crispy_salad_1796631688920.jpg',
-      gallery: ['./assets/images/caesar_crispy_salad_1796631688920.jpg'],
+      image: './assets/images/caesar_crispy_salad_1797104982426.jpg',
+      gallery: ['./assets/images/caesar_crispy_salad_1797104982426.jpg'],
       optionGroup: {
         label: 'نوع مرغ سالاد',
         options: [
@@ -592,8 +592,8 @@
       spicy: true,
       rating: 4.9,
       reviewCount: 158,
-      image: './assets/images/buffalo_honey_wings_1796631658532.jpg',
-      gallery: ['./assets/images/buffalo_honey_wings_1796631658532.jpg'],
+      image: './assets/images/buffalo_honey_wings_1797104982373.jpg',
+      gallery: ['./assets/images/buffalo_honey_wings_1797104982373.jpg'],
       optionGroup: {
         label: 'انتخاب گلیز سس',
         options: [
@@ -616,8 +616,8 @@
       badge: 'پکیج سوخاری',
       rating: 4.9,
       reviewCount: 134,
-      image: './assets/images/golden_chicken_bucket_1796631688667.jpg',
-      gallery: ['./assets/images/golden_chicken_bucket_1796631688667.jpg'],
+      image: './assets/images/golden_chicken_bucket_1797104982373.jpg',
+      gallery: ['./assets/images/golden_chicken_bucket_1797104982373.jpg'],
       addons: [
         { id: 'fries', name: 'سیب‌زمینی سرخ‌کرده همراه', price: 95000 },
         { id: 'coleslaw', name: 'سالاد کلم', price: 45000 }
@@ -657,12 +657,8 @@
       onlineHighlight: true,
       rating: 4.9,
       reviewCount: 136,
-      image:
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuDSmJI84ZZl2gKZ-zkMYFm1baPq_QiRZ1Ud6cPE0I2ecA-L-5NaHF_SWMgowc0AeQ1d9hFOuLmuSmDDuHIWih-NGaqYfi9gz2wGOPbLDHOAMEMz02dWzJSSf-JcO71F25DoBodqloj4SwwKaktD9ABkbATmf3tdFHsClaRt1amp0pgDACBiJ1AvrPYOm7MWIqe5kft-2-7bMGdGATkEuSPhwglBKCT9F0BeW5sFZBI',
-      gallery: [
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuDSmJI84ZZl2gKZ-zkMYFm1baPq_QiRZ1Ud6cPE0I2ecA-L-5NaHF_SWMgowc0AeQ1d9hFOuLmuSmDDuHIWih-NGaqYfi9gz2wGOPbLDHOAMEMz02dWzJSSf-JcO71F25DoBodqloj4SwwKaktD9ABkbATmf3tdFHsClaRt1amp0pgDACBiJ1AvrPYOm7MWIqe5kft-2-7bMGdGATkEuSPhwglBKCT9F0BeW5sFZBI',
-        'https://lh3.googleusercontent.com/aida-public/AB6AXuCOV8eGLiUO246_6_f4jItc_1EQL5Nn28sCx8ywKtJI0MizKfp4x-ysxw7jQxeoEf42h7Cql1culIYGUkqAOmxiCHrqZ142mKe8Ll4ELJlKdluMv-8or9D3NpXYvaGwO7-Wqhjlo1aGY3QXQUwMRLGKbqLEgX4mEf8HLXnYnglWcOGVD9nuPC5Y9ujxPc2qL9x0z3RA7eH_JeSPnxodOoYriUI6k4rSd0fSx5i1JxE'
-      ],
+      image: './assets/images/cyber_blueberry_elixir_1797104441544.jpg',
+      gallery: ['./assets/images/cyber_blueberry_elixir_1797104441544.jpg'],
       addons: [{ id: 'chia', name: 'دانه چیا و لیمو تازه', price: 20000 }]
     },
     {
@@ -678,8 +674,8 @@
       badge: 'خنک و طبیعی',
       rating: 4.9,
       reviewCount: 162,
-      image: './assets/images/galaxy_mojito_drink_1796631658287.jpg',
-      gallery: ['./assets/images/galaxy_mojito_drink_1796631658287.jpg'],
+      image: './assets/images/galaxy_mojito_drink_1797104440617.jpg',
+      gallery: ['./assets/images/galaxy_mojito_drink_1797104440617.jpg'],
       addons: [{ id: 'extra-lime', name: 'اسلایس لیمو و نعنا اضافه', price: 15000 }]
     },
     {
@@ -695,8 +691,8 @@
       badge: 'اکسیر رویال',
       rating: 4.9,
       reviewCount: 95,
-      image: './assets/images/saffron_mango_lemonade_1796631689362.jpg',
-      gallery: ['./assets/images/saffron_mango_lemonade_1796631689362.jpg'],
+      image: './assets/images/saffron_mango_lemonade_1797104440560.jpg',
+      gallery: ['./assets/images/saffron_mango_lemonade_1797104440560.jpg'],
       addons: [{ id: 'basil-seeds', name: 'تخم شربتی و لیمو', price: 20000 }]
     },
     {
@@ -711,8 +707,8 @@
       categoryLabel: 'نوشیدنی‌ها',
       rating: 4.8,
       reviewCount: 112,
-      image: './assets/images/chocolate_hazelnut_shake_1796631689411.jpg',
-      gallery: ['./assets/images/chocolate_hazelnut_shake_1796631689411.jpg'],
+      image: './assets/images/chocolate_hazelnut_shake_1797104441164.jpg',
+      gallery: ['./assets/images/chocolate_hazelnut_shake_1797104441164.jpg'],
       addons: [{ id: 'espresso-shot', name: 'شات اسپرسو عربیکا', price: 35000 }]
     },
     {
@@ -728,8 +724,8 @@
       badge: 'دسر امضا',
       rating: 4.9,
       reviewCount: 84,
-      image: './assets/images/chocolate_lava_cake_1796631658580.jpg',
-      gallery: ['./assets/images/chocolate_lava_cake_1796631658580.jpg'],
+      image: './assets/images/chocolate_lava_cake_1797104982373.jpg',
+      gallery: ['./assets/images/chocolate_lava_cake_1797104982373.jpg'],
       addons: [{ id: 'icecream', name: 'اسکوپ بستنی اضافه', price: 45000 }]
     },
     {
@@ -745,8 +741,8 @@
       badge: 'تازه پخت',
       rating: 4.9,
       reviewCount: 77,
-      image: './assets/images/caramel_cheesecake_dessert_1796631659249.jpg',
-      gallery: ['./assets/images/caramel_cheesecake_dessert_1796631659249.jpg'],
+      image: './assets/images/caramel_cheesecake_dessert_1797104982373.jpg',
+      gallery: ['./assets/images/caramel_cheesecake_dessert_1797104982373.jpg'],
       addons: [{ id: 'extra-caramel', name: 'سس کارامل نمکی اضافه', price: 30000 }]
     },
     {
@@ -761,8 +757,8 @@
       categoryLabel: 'دسرها و شیرینی‌ها',
       rating: 4.8,
       reviewCount: 64,
-      image: './assets/images/chocolate_lava_cake_1796631658580.jpg',
-      gallery: ['./assets/images/chocolate_lava_cake_1796631658580.jpg'],
+      image: './assets/images/double_fudge_brownie_1797104982885.jpg',
+      gallery: ['./assets/images/double_fudge_brownie_1797104982885.jpg'],
       addons: [{ id: 'walnut', name: 'مغز گردوی برشته اضافه', price: 35000 }]
     },
     {
@@ -807,8 +803,8 @@
       specialOffer: true,
       rating: 5.0,
       reviewCount: 121,
-      image: './assets/images/megatron_duo_combo_1796631689907.jpg',
-      gallery: ['./assets/images/megatron_duo_combo_1796631689907.jpg'],
+      image: './assets/images/megatron_duo_combo_1797104982704.jpg',
+      gallery: ['./assets/images/megatron_duo_combo_1797104982704.jpg'],
       optionGroup: {
         label: 'انتخاب نوشیدنی‌های پکیج',
         options: [
@@ -831,8 +827,8 @@
       badge: 'به‌صرفه',
       rating: 4.9,
       reviewCount: 93,
-      image: './assets/images/golden_chicken_bucket_1796631688667.jpg',
-      gallery: ['./assets/images/golden_chicken_bucket_1796631688667.jpg', './assets/images/megatron_duo_combo_1796631689907.jpg'],
+      image: './assets/images/golden_chicken_bucket_1797104982373.jpg',
+      gallery: ['./assets/images/golden_chicken_bucket_1797104982373.jpg', './assets/images/megatron_duo_combo_1797104982704.jpg'],
       addons: [{ id: 'extra-wings', name: '۴ تکه بال بوفالو اضافه', price: 145000 }]
     },
     {
@@ -944,7 +940,7 @@
       name: 'کامران مشرقی',
       role: 'سرپرست کیفیت و تکنولوژی پخت',
       bio: 'ناظر بر استانداردسازی دستگاه‌ها و کنترل دقیق کیفیت مواد اولیه.',
-      image: './assets/images/chef_kamran_portrait_1796632086349.jpg'
+      image: './assets/images/chef_kamran_portrait_1797104980841.jpg'
     }
   ];
 

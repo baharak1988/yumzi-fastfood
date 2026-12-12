@@ -784,7 +784,7 @@
     function frameUrl(index) {
       var num = String(index + 1);
       while (num.length < 3) num = '0' + num;
-      return '/assets/hero-frames/frame_' + num + '.webp?v=2';
+      return './assets/hero-frames/frame_' + num + '.webp?v=2';
     }
 
     function loadSingleFrame(index) {
@@ -860,13 +860,13 @@
       var ih = img.naturalHeight;
       var scale = isDesktop
         ? Math.min((canvasW * 0.76) / iw, (canvasH * 0.84) / ih)
-        : Math.min((canvasW * 1.8) / iw, (canvasH * 0.64) / ih);
+        : Math.min((canvasW * 1.72) / iw, (canvasH * 0.58) / ih);
       var dw = iw * scale;
       var dh = ih * scale;
       var dx = isDesktop
         ? Math.round(-dw * 0.02)
         : Math.round((canvasW - dw) * 0.5);
-      var dy = isDesktop ? Math.round((canvasH - dh) * 0.56) : Math.round((canvasH - dh) * 0.42);
+      var dy = isDesktop ? Math.round((canvasH - dh) * 0.56) : Math.round((canvasH - dh) * 0.24);
 
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#010101';
@@ -1334,10 +1334,10 @@
 
       var items = sets[pizzaId] || sets['neon-truffle-pizza'];
       var positions = [
-        'top-[180px] sm:top-10 right-4 sm:right-14 md:right-20 lg:right-36 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a',
-        'top-[180px] sm:top-10 left-4 sm:left-14 md:left-20 lg:left-36 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
-        'bottom-3 sm:bottom-6 right-3 sm:right-14 md:right-24 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
-        'bottom-3 sm:bottom-6 left-3 sm:left-14 md:left-24 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a'
+        'top-[164px] sm:top-10 right-3 sm:right-14 md:right-20 lg:right-36 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a',
+        'top-[164px] sm:top-10 left-3 sm:left-14 md:left-20 lg:left-36 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
+        'bottom-3 sm:bottom-6 right-3 sm:right-14 md:right-24 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
+        'bottom-3 sm:bottom-6 left-3 sm:left-14 md:left-24 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a'
       ];
 
       return items
@@ -1403,7 +1403,7 @@
       '</button>' +
       '</div>' +
       '</div>' +
-      '<div class="absolute top-[75%] inset-x-0 -translate-y-1/2 flex justify-between items-center px-3 sm:px-7 z-20 pointer-events-none" dir="ltr">' +
+      '<div class="absolute top-[68%] md:top-[75%] inset-x-0 -translate-y-1/2 flex justify-between items-center px-3 sm:px-7 z-20 pointer-events-none" dir="ltr">' +
       '<button type="button" id="pizza-prev-btn" aria-label="پیتزای قبلی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
       '<span class="material-symbols-outlined text-2xl">chevron_left</span>' +
       '</button>' +
@@ -1816,6 +1816,13 @@
       tabsEl.querySelectorAll('[data-menu-cat]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           localState.category = btn.getAttribute('data-menu-cat');
+          if (global.history && typeof global.history.replaceState === 'function') {
+            var nextUrl =
+              localState.category === 'all'
+                ? global.location.pathname
+                : global.location.pathname + '?cat=' + encodeURIComponent(localState.category);
+            global.history.replaceState(null, '', nextUrl);
+          }
           syncCategoryBanner();
           renderTabs();
           renderGrid();
