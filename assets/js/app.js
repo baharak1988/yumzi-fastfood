@@ -752,10 +752,11 @@
     var canvas = document.getElementById('hero-video-canvas');
     var poster = document.getElementById('hero-poster-frame');
     var overlay = document.getElementById('hero-overlay-content');
+    var mobileScrim = document.getElementById('hero-mobile-text-scrim');
     var scrollCue = document.getElementById('hero-scroll-cue');
     if (!section || !viewport || !stage || !canvas) return;
 
-    var ctx = canvas.getContext('2d', { alpha: false, desynchronized: true }) || canvas.getContext('2d');
+    var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     var TOTAL_FRAMES = 239;
@@ -783,7 +784,7 @@
     function frameUrl(index) {
       var num = String(index + 1);
       while (num.length < 3) num = '0' + num;
-      return '/assets/hero-frames/frame_' + num + '.webp';
+      return '/assets/hero-frames/frame_' + num + '.webp?v=2';
     }
 
     function loadSingleFrame(index) {
@@ -799,9 +800,6 @@
 
         function markReady() {
           ready[index] = true;
-          if (index === 0 && poster) {
-            poster.style.display = 'none';
-          }
           scheduleRender();
           resolve();
         }
@@ -861,14 +859,14 @@
       var iw = img.naturalWidth;
       var ih = img.naturalHeight;
       var scale = isDesktop
-        ? Math.max(canvasW / iw, canvasH / ih) * 0.84
-        : Math.max((canvasW * 1.15) / iw, (canvasH * 0.52) / ih);
+        ? Math.min((canvasW * 0.76) / iw, (canvasH * 0.84) / ih)
+        : Math.min((canvasW * 1.8) / iw, (canvasH * 0.64) / ih);
       var dw = iw * scale;
       var dh = ih * scale;
       var dx = isDesktop
-        ? Math.round((canvasW - dw) * 0.5 - canvasW * 0.14)
+        ? Math.round(-dw * 0.02)
         : Math.round((canvasW - dw) * 0.5);
-      var dy = isDesktop ? Math.round((canvasH - dh) * 0.56) : Math.round(canvasH * 0.1);
+      var dy = isDesktop ? Math.round((canvasH - dh) * 0.56) : Math.round((canvasH - dh) * 0.42);
 
       ctx.globalAlpha = 1;
       ctx.fillStyle = '#010101';
@@ -877,10 +875,10 @@
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, dx, dy, dw, dh);
 
-      // Ultra-soft feather into exact studio black (#010101) so there is zero visible box edge
+      // Ultra-soft feather into exact studio black (#010101) without dimming flames
       var rightEdge = dx + dw;
-      if (isDesktop && rightEdge < canvasW + 8) {
-        var fadeX = Math.max(160, dw * 0.24);
+      if (rightEdge < canvasW + 8) {
+        var fadeX = Math.max(80, dw * 0.11);
         var gradRight = ctx.createLinearGradient(rightEdge - fadeX, 0, rightEdge, 0);
         gradRight.addColorStop(0, 'rgba(1, 1, 1, 0)');
         gradRight.addColorStop(1, 'rgba(1, 1, 1, 1)');
@@ -888,8 +886,8 @@
         ctx.fillRect(rightEdge - fadeX, 0, canvasW - (rightEdge - fadeX), canvasH);
       }
 
-      if (isDesktop && dx > 0) {
-        var fadeL = Math.max(80, dw * 0.1);
+      if (dx > 0) {
+        var fadeL = Math.max(40, dw * 0.06);
         var gradLeft = ctx.createLinearGradient(dx, 0, dx + fadeL, 0);
         gradLeft.addColorStop(0, 'rgba(1, 1, 1, 1)');
         gradLeft.addColorStop(1, 'rgba(1, 1, 1, 0)');
@@ -897,8 +895,8 @@
         ctx.fillRect(dx - 2, 0, fadeL + 2, canvasH);
       }
 
-      var fadeTop = Math.max(36, dh * 0.12);
       if (dy > 0) {
+        var fadeTop = Math.max(24, dh * 0.06);
         var gradTop = ctx.createLinearGradient(0, dy, 0, dy + fadeTop);
         gradTop.addColorStop(0, 'rgba(1, 1, 1, 1)');
         gradTop.addColorStop(1, 'rgba(1, 1, 1, 0)');
@@ -908,7 +906,7 @@
 
       var bottomEdge = dy + dh;
       if (bottomEdge < canvasH + 8) {
-        var fadeBottom = Math.max(50, dh * 0.16);
+        var fadeBottom = Math.max(32, dh * 0.09);
         var gradBottom = ctx.createLinearGradient(0, bottomEdge - fadeBottom, 0, bottomEdge);
         gradBottom.addColorStop(0, 'rgba(1, 1, 1, 0)');
         gradBottom.addColorStop(1, 'rgba(1, 1, 1, 1)');
@@ -937,6 +935,9 @@
       if (readyIdx !== -1 && sig !== lastDrawnSignature) {
         drawFrameZoomedOut(frames[readyIdx], isDesktop);
         lastDrawnSignature = sig;
+        if (poster && poster.style.display !== 'none') {
+          poster.style.display = 'none';
+        }
       }
 
       if (!reducedMotion) {
@@ -959,13 +960,34 @@
       }
 
       if (overlay) {
-        overlay.style.opacity = '1';
-        overlay.style.pointerEvents = 'auto';
-        overlay.style.transform = 'none';
+        if (isDesktop) {
+          overlay.style.visibility = 'visible';
+          overlay.style.opacity = '1';
+          overlay.style.pointerEvents = 'auto';
+          overlay.style.transform = 'none';
+          if (mobileScrim) mobileScrim.style.opacity = '0';
+        } else {
+          var textReveal = clamp((p - 0.56) / 0.24, 0, 1);
+          if (textReveal <= 0.02) {
+            overlay.style.opacity = '0';
+            overlay.style.visibility = 'hidden';
+            overlay.style.transform = 'translate3d(0, 28px, 0)';
+          } else {
+            overlay.style.visibility = 'visible';
+            overlay.style.opacity = textReveal.toFixed(3);
+            overlay.style.transform =
+              'translate3d(0, ' + ((1 - textReveal) * 28).toFixed(1) + 'px, 0)';
+          }
+          if (mobileScrim) {
+            mobileScrim.style.opacity = textReveal.toFixed(3);
+          }
+        }
       }
 
       if (scrollCue) {
-        var cueOpacity = 1 - clamp(p / 0.05, 0, 1);
+        var cueOpacity = isDesktop
+          ? 1 - clamp(p / 0.05, 0, 1)
+          : 1 - clamp((p - 0.44) / 0.12, 0, 1);
         scrollCue.style.opacity = String(cueOpacity);
       }
     }
@@ -1231,6 +1253,495 @@
     }
   }
 
+  function initPizzaRotatingBanner(rootEl) {
+    if (!rootEl || rootEl.getAttribute('data-initialized') === '1') return;
+    var pizzas = C.PRODUCTS.filter(function (p) {
+      return p.category === 'pizzas';
+    });
+    if (!pizzas.length) return;
+    rootEl.setAttribute('data-initialized', '1');
+
+    var PIZZA_THEMES = {
+      'neon-truffle-pizza': {
+        shortName: 'ترافل نئون',
+        gradient: 'linear-gradient(135deg, #2a1c03 0%, #7d5307 52%, #130e05 100%)',
+        btnBg: 'linear-gradient(135deg, #f3c44b 0%, #c8870b 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
+        accent: '#ffd278',
+        roundImage: './assets/images/pizza_truffle_round_1797101621749.jpg'
+      },
+      'pepperoni-pizza': {
+        shortName: 'پیتزا پپرونی',
+        gradient: 'linear-gradient(135deg, #5d050c 0%, #b5121b 52%, #1c0305 100%)',
+        btnBg: 'linear-gradient(135deg, #e62e39 0%, #990c14 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 140, 148, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(181, 18, 27, 0.72)',
+        accent: '#ff8e95',
+        roundImage: './assets/images/pizza_pepperoni_round_1797101622620.jpg'
+      },
+      'pepperoni-light-special': {
+        shortName: 'پپرونی لایت',
+        gradient: 'linear-gradient(135deg, #681904 0%, #c63b10 52%, #1f0802 100%)',
+        btnBg: 'linear-gradient(135deg, #f06024 0%, #b52d08 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 168, 125, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(198, 59, 16, 0.7)',
+        accent: '#ffa47a',
+        roundImage: './assets/images/pizza_spicy_light_round_1797101622600.jpg'
+      },
+      'four-cheese-pizza': {
+        shortName: 'چهار پنیر',
+        gradient: 'linear-gradient(135deg, #6e4200 0%, #c98308 52%, #221401 100%)',
+        btnBg: 'linear-gradient(135deg, #ffd147 0%, #d48906 100%)',
+        btnText: '#281800',
+        btnBorder: 'rgba(255, 232, 148, 0.55)',
+        btnShadow: '0 12px 28px -6px rgba(201, 131, 8, 0.68)',
+        accent: '#ffe07d',
+        roundImage: './assets/images/pizza_four_cheese_round_1797101623055.jpg'
+      }
+    };
+
+    function getCornerIngredientsMarkup(pizzaId) {
+      var sets = {
+        'neon-truffle-pizza': [
+          { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'برش قارچ کرمینی تازه' },
+          { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'ترافل سیاه ورقه‌ای' },
+          { src: './assets/images/ingredients/truffle_basil.webp', alt: 'ریحان تازه' },
+          { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان ورقه‌ای' }
+        ],
+        'pepperoni-pizza': [
+          { src: './assets/images/ingredients/pepperoni_pepperoni.webp', alt: 'پپرونی ترد تنوری' },
+          { src: './assets/images/ingredients/pepperoni_tomato.webp', alt: 'گوجه گیلاسی تازه' },
+          { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل قرمز تازه' },
+          { src: './assets/images/ingredients/pepperoni_cheese_oregano.webp', alt: 'پنیر چدار و ارگانو' }
+        ],
+        'pepperoni-light-special': [
+          { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'هالوپینو تازه' },
+          { src: './assets/images/ingredients/spicylight_lean_pep.webp', alt: 'پپرونی کم‌چرب ادویه‌دار' },
+          { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'سبزیجات معطر تازه' },
+          { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'گوجه کبابی و پول‌بیبر' }
+        ],
+        'four-cheese-pizza': [
+          { src: './assets/images/ingredients/fourcheese_cheese_wedge.webp', alt: 'پنیر چدار و امنتال' },
+          { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر کاراملی برشته' },
+          { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان و بلو چیز' },
+          { src: './assets/images/ingredients/fourcheese_basil.webp', alt: 'برگ‌های ریحان تازه' }
+        ]
+      };
+
+      var items = sets[pizzaId] || sets['neon-truffle-pizza'];
+      var positions = [
+        'top-[180px] sm:top-10 right-4 sm:right-14 md:right-20 lg:right-36 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a',
+        'top-[180px] sm:top-10 left-4 sm:left-14 md:left-20 lg:left-36 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
+        'bottom-3 sm:bottom-6 right-3 sm:right-14 md:right-24 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
+        'bottom-3 sm:bottom-6 left-3 sm:left-14 md:left-24 w-16 h-16 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a'
+      ];
+
+      return items
+        .map(function (item, idx) {
+          return (
+            '<div class="pizza-float-slot ' +
+            positions[idx] +
+            '">' +
+            '<img src="' +
+            item.src +
+            '" alt="' +
+            item.alt +
+            '" referrerpolicy="no-referrer" loading="eager" class="pizza-float-img" />' +
+            '</div>'
+          );
+        })
+        .join('');
+    }
+
+    var slides = pizzas.map(function (p) {
+      var theme = PIZZA_THEMES[p.id] || {
+        shortName: p.name,
+        gradient: 'linear-gradient(135deg, #4b2d00 0%, #b87a08 52%, #1a1204 100%)',
+        btnBg: 'linear-gradient(135deg, #f3c44b 0%, #c8870b 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
+        accent: '#ffd278',
+        roundImage: p.image
+      };
+      return {
+        product: p,
+        name: p.name,
+        shortName: theme.shortName,
+        desc: p.description || p.subtitle,
+        image: theme.roundImage || p.image,
+        gradient: theme.gradient,
+        btnBg: theme.btnBg,
+        btnText: theme.btnText,
+        btnBorder: theme.btnBorder,
+        btnShadow: theme.btnShadow,
+        accent: theme.accent
+      };
+    });
+
+    rootEl.innerHTML =
+      '<div class="pizza-rotator-stage" dir="rtl">' +
+      '<div id="pizza-bg-overlay" class="pizza-rotator-bg"></div>' +
+      '<div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#0b0d0d]/70 via-transparent to-[#0b0d0d]"></div>' +
+      '<div id="pizza-floating-ingredients" class="pizza-floating-stage" aria-hidden="true"></div>' +
+      '<div class="relative z-10 max-w-2xl mx-auto pt-6 sm:pt-8 px-6 text-center space-y-3">' +
+      '<p id="pizza-rotator-tagline" class="text-[11px] sm:text-xs font-semibold text-[#ffd278] tracking-wide transition-colors duration-500">کلکسیون تخصصی پیتزاهای دست‌ساز یامزی</p>' +
+      '<h1 id="pizza-rotator-title" class="text-2xl sm:text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-snug"></h1>' +
+      '<p id="pizza-rotator-desc" class="text-xs sm:text-sm text-white/85 max-w-xl mx-auto leading-relaxed truncate"></p>' +
+      '<div class="pt-2 flex flex-wrap items-center justify-center gap-3">' +
+      '<a id="pizza-rotator-detail-link" href="./products.html?cat=pizzas" class="px-4 sm:px-5 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold hover:brightness-110 transition-all duration-500 shadow-lg inline-flex items-center gap-1.5">' +
+      '<span>مشاهده و سفارش</span>' +
+      '<span class="material-symbols-outlined text-base">arrow_back</span>' +
+      '</a>' +
+      '<button type="button" id="pizza-rotator-quick-add" class="px-4 sm:px-5 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition-all cursor-pointer inline-flex items-center gap-1.5">' +
+      '<span id="pizza-rotator-cart-icon" class="material-symbols-outlined text-base text-[#ffd278] transition-colors duration-500">add_shopping_cart</span>' +
+      '<span id="pizza-rotator-price" class="tabular-nums"></span>' +
+      '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div class="absolute top-[75%] inset-x-0 -translate-y-1/2 flex justify-between items-center px-3 sm:px-7 z-20 pointer-events-none" dir="ltr">' +
+      '<button type="button" id="pizza-prev-btn" aria-label="پیتزای قبلی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
+      '<span class="material-symbols-outlined text-2xl">chevron_left</span>' +
+      '</button>' +
+      '<button type="button" id="pizza-next-btn" aria-label="پیتزای بعدی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
+      '<span class="material-symbols-outlined text-2xl">chevron_right</span>' +
+      '</button>' +
+      '</div>' +
+      '<div class="pizza-rotator-circle" dir="ltr">' +
+      '<div id="pizza-ring" class="pizza-rotator-ring"></div>' +
+      '<div id="pizza-indicator-ring" class="pizza-rotator-indicator-ring">' +
+      '<div id="pizza-indicator-dot" class="pizza-rotator-indicator-dot"></div>' +
+      '</div>' +
+      '</div>' +
+      '<div class="pizza-rotator-hero">' +
+      '<div id="pizza-pie-container" class="pizza-rotator-pie-box"></div>' +
+      '</div>' +
+      '</div>';
+
+    var bgOverlay = document.getElementById('pizza-bg-overlay');
+    var floatingStage = document.getElementById('pizza-floating-ingredients');
+    var ring = document.getElementById('pizza-ring');
+    var indicatorRing = document.getElementById('pizza-indicator-ring');
+    var indicatorDot = document.getElementById('pizza-indicator-dot');
+    var pieContainer = document.getElementById('pizza-pie-container');
+    var taglineEl = document.getElementById('pizza-rotator-tagline');
+    var titleEl = document.getElementById('pizza-rotator-title');
+    var descEl = document.getElementById('pizza-rotator-desc');
+    var detailLink = document.getElementById('pizza-rotator-detail-link');
+    var quickAddBtn = document.getElementById('pizza-rotator-quick-add');
+    var cartIconEl = document.getElementById('pizza-rotator-cart-icon');
+    var priceEl = document.getElementById('pizza-rotator-price');
+    var prevBtn = document.getElementById('pizza-prev-btn');
+    var nextBtn = document.getElementById('pizza-next-btn');
+
+    var currentIndex = 0;
+    var currentVirtualIndex = 0;
+    var totalItems = slides.length;
+    var isAnimating = false;
+    var isMobile = global.innerWidth < 768;
+
+    function getLayoutConfig() {
+      isMobile = global.innerWidth < 768;
+      if (isMobile) {
+        var stepMob = 360 / totalItems;
+        return {
+          isMobile: true,
+          angleStep: stepMob,
+          startAngle: 0,
+          ringOffset: 0
+        };
+      }
+      var maxArc = 160;
+      var stepDesk = Math.min(38, maxArc / Math.max(1, totalItems - 1));
+      var startDesk = -((totalItems - 1) / 2) * stepDesk;
+      return {
+        isMobile: false,
+        angleStep: stepDesk,
+        startAngle: startDesk,
+        ringOffset: 0
+      };
+    }
+
+    function applyBackground(targetEl, slide) {
+      targetEl.style.backgroundColor = '#1a1408';
+      targetEl.style.backgroundImage =
+        'radial-gradient(circle at 50% 72%, rgba(255, 210, 120, 0.18), transparent 56%), ' +
+        slide.gradient;
+    }
+
+    function updateMeta(slide) {
+      if (titleEl) titleEl.textContent = slide.name;
+      if (descEl) {
+        descEl.textContent = slide.desc;
+        descEl.title = slide.desc;
+      }
+      if (detailLink) {
+        detailLink.href = './product.html?id=' + encodeURIComponent(slide.product.id);
+        detailLink.style.backgroundImage = slide.btnBg;
+        detailLink.style.color = slide.btnText;
+        detailLink.style.borderColor = slide.btnBorder;
+        detailLink.style.boxShadow = slide.btnShadow;
+      }
+      if (taglineEl) taglineEl.style.color = slide.accent;
+      if (cartIconEl) cartIconEl.style.color = slide.accent;
+      if (indicatorDot) {
+        indicatorDot.style.backgroundColor = slide.accent;
+        indicatorDot.style.boxShadow = '0 0 14px ' + slide.accent;
+      }
+      if (priceEl) priceEl.textContent = C.formatPrice(slide.product.price) + ' تومان';
+    }
+
+    function renderFloatingIngredients(pizzaId, animated) {
+      if (!floatingStage) return;
+      function mountSlots(shouldAnimate) {
+        floatingStage.innerHTML = '';
+        var wrapper = document.createElement('div');
+        wrapper.innerHTML = getCornerIngredientsMarkup(pizzaId);
+        var newSlots = Array.prototype.slice.call(wrapper.children);
+        newSlots.forEach(function (slot, i) {
+          floatingStage.appendChild(slot);
+          if (shouldAnimate && typeof slot.animate === 'function') {
+            var enterX = i % 2 === 0 ? 32 : -32;
+            slot.animate(
+              [
+                { opacity: 0, transform: 'scale(0.45) translate3d(' + enterX + 'px, 26px, -40px) rotate(-18deg)' },
+                { opacity: 1, transform: 'scale(1) translate3d(0, 0, 28px) rotate(0deg)' }
+              ],
+              { duration: 520, delay: i * 45, easing: 'cubic-bezier(0.34, 1.45, 0.64, 1)', fill: 'backwards' }
+            );
+          }
+        });
+      }
+
+      var oldSlots = Array.prototype.slice.call(floatingStage.querySelectorAll('.pizza-float-slot'));
+      if (animated && oldSlots.length && typeof oldSlots[0].animate === 'function') {
+        oldSlots.forEach(function (slot, i) {
+          var shiftX = i % 2 === 0 ? 28 : -28;
+          slot.animate(
+            [
+              { opacity: 1, transform: 'scale(1) translate3d(0, 0, 24px)' },
+              { opacity: 0, transform: 'scale(0.55) translate3d(' + shiftX + 'px, -24px, -60px) rotate(18deg)' }
+            ],
+            { duration: 240, easing: 'ease-in', fill: 'forwards' }
+          );
+        });
+        setTimeout(function () {
+          mountSlots(true);
+        }, 240);
+      } else {
+        mountSlots(false);
+      }
+    }
+
+    function updateRingClasses(config) {
+      var labels = ring.querySelectorAll('.pizza-rotator-label');
+      labels.forEach(function (lbl, idx) {
+        lbl.classList.toggle('is-active', idx === currentIndex);
+        if (config.isMobile) {
+          var prevIdx = (currentIndex - 1 + totalItems) % totalItems;
+          var nextIdx = (currentIndex + 1) % totalItems;
+          if (idx === currentIndex) {
+            lbl.style.opacity = '1';
+            lbl.style.pointerEvents = 'auto';
+          } else if (idx === prevIdx || idx === nextIdx) {
+            lbl.style.opacity = '0.55';
+            lbl.style.pointerEvents = 'auto';
+          } else {
+            lbl.style.opacity = '0';
+            lbl.style.pointerEvents = 'none';
+          }
+        } else {
+          lbl.style.opacity = '';
+          lbl.style.pointerEvents = '';
+        }
+      });
+    }
+
+    function createPieImg(slide) {
+      var img = document.createElement('img');
+      img.src = slide.image;
+      img.alt = slide.name;
+      img.referrerPolicy = 'no-referrer';
+      img.className = 'pizza-rotator-pie-img';
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = slide.product.image || FALLBACK_FOOD_IMG;
+      };
+      return img;
+    }
+
+    function goToSlide(newIndex) {
+      if (isAnimating || newIndex === currentIndex) return;
+      isAnimating = true;
+      var oldIndex = currentIndex;
+      currentIndex = newIndex;
+      var slide = slides[currentIndex];
+      var config = getLayoutConfig();
+
+      updateRingClasses(config);
+      renderFloatingIngredients(slide.product.id, true);
+
+      if (config.isMobile) {
+        var ringAngle = -currentVirtualIndex * config.angleStep + config.ringOffset;
+        ring.style.transform = 'rotate(' + ringAngle + 'deg)';
+        if (indicatorRing) indicatorRing.style.transform = 'rotate(0deg)';
+      } else {
+        ring.style.transform = 'rotate(0deg)';
+        var indicatorAngle = config.startAngle + currentIndex * config.angleStep;
+        if (indicatorRing) indicatorRing.style.transform = 'rotate(' + indicatorAngle + 'deg)';
+      }
+
+      // Crossfade background
+      var fadeLayer = document.createElement('div');
+      fadeLayer.className = 'pizza-rotator-bg-layer';
+      fadeLayer.style.opacity = '0';
+      fadeLayer.style.transition = 'opacity 0.65s cubic-bezier(0.65, 0, 0.35, 1)';
+      applyBackground(fadeLayer, slide);
+      bgOverlay.appendChild(fadeLayer);
+      global.requestAnimationFrame(function () {
+        fadeLayer.style.opacity = '1';
+      });
+      setTimeout(function () {
+        applyBackground(bgOverlay, slide);
+        if (fadeLayer.parentNode) fadeLayer.parentNode.removeChild(fadeLayer);
+      }, 680);
+
+      // Text & CTA matched color transition
+      var textTargets = [titleEl, descEl].filter(Boolean);
+      textTargets.forEach(function (el) {
+        el.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+      });
+      setTimeout(function () {
+        updateMeta(slide);
+        textTargets.forEach(function (el) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      }, 220);
+
+      // Rotating circular pizza image transition
+      var oldImg = pieContainer.querySelector('img.pizza-rotator-pie-img');
+      var newImg = createPieImg(slide);
+      var dir = newIndex > oldIndex ? 1 : -1;
+      if (oldIndex === totalItems - 1 && newIndex === 0) dir = 1;
+      if (oldIndex === 0 && newIndex === totalItems - 1) dir = -1;
+
+      pieContainer.appendChild(newImg);
+
+      if (typeof newImg.animate === 'function') {
+        if (oldImg) {
+          var outAnim = oldImg.animate(
+            [
+              { transform: 'rotate(0deg) scale(1)', opacity: 1 },
+              { transform: 'rotate(' + -dir * 45 + 'deg) scale(0.94)', opacity: 0 }
+            ],
+            { duration: 600, easing: 'cubic-bezier(0.55, 0, 0.75, 0.5)', fill: 'forwards' }
+          );
+          outAnim.onfinish = function () {
+            if (oldImg.parentNode) oldImg.parentNode.removeChild(oldImg);
+          };
+        }
+        var inAnim = newImg.animate(
+          [
+            { transform: 'rotate(' + dir * 45 + 'deg) scale(0.95)', opacity: 0 },
+            { transform: 'rotate(0deg) scale(1)', opacity: 1 }
+          ],
+          { duration: 650, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)', fill: 'forwards' }
+        );
+        inAnim.onfinish = function () {
+          isAnimating = false;
+        };
+      } else {
+        if (oldImg && oldImg.parentNode) oldImg.parentNode.removeChild(oldImg);
+        isAnimating = false;
+      }
+    }
+
+    function buildRing() {
+      ring.innerHTML = '';
+      var config = getLayoutConfig();
+      slides.forEach(function (slide, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pizza-rotator-label';
+        btn.textContent = slide.shortName;
+        var angle = config.startAngle + idx * config.angleStep;
+        btn.style.transform = 'rotate(' + angle + 'deg)';
+        btn.addEventListener('click', function () {
+          if (!isAnimating && idx !== currentIndex) {
+            if (config.isMobile) {
+              var diff = idx - currentIndex;
+              if (diff > totalItems / 2) diff -= totalItems;
+              if (diff < -totalItems / 2) diff += totalItems;
+              currentVirtualIndex += diff;
+            }
+            goToSlide(idx);
+          }
+        });
+        ring.appendChild(btn);
+      });
+
+      var activeSlide = slides[currentIndex];
+      updateMeta(activeSlide);
+      applyBackground(bgOverlay, activeSlide);
+      updateRingClasses(config);
+      renderFloatingIngredients(activeSlide.product.id, false);
+
+      if (config.isMobile) {
+        var ringAngle = -currentVirtualIndex * config.angleStep + config.ringOffset;
+        ring.style.transform = 'rotate(' + ringAngle + 'deg)';
+        if (indicatorRing) indicatorRing.style.transform = 'rotate(0deg)';
+      } else {
+        ring.style.transform = 'rotate(0deg)';
+        var indicatorAngle = config.startAngle + currentIndex * config.angleStep;
+        if (indicatorRing) indicatorRing.style.transform = 'rotate(' + indicatorAngle + 'deg)';
+      }
+
+      pieContainer.innerHTML = '';
+      pieContainer.appendChild(createPieImg(activeSlide));
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (isAnimating) return;
+        currentVirtualIndex--;
+        var nextIdx = (currentIndex - 1 + totalItems) % totalItems;
+        goToSlide(nextIdx);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (isAnimating) return;
+        currentVirtualIndex++;
+        var nextIdx = (currentIndex + 1) % totalItems;
+        goToSlide(nextIdx);
+      });
+    }
+
+    if (quickAddBtn) {
+      quickAddBtn.addEventListener('click', function () {
+        var active = slides[currentIndex];
+        if (active && active.product) addToCart(active.product);
+      });
+    }
+
+    global.addEventListener('resize', function () {
+      var nowMobile = global.innerWidth < 768;
+      if (nowMobile !== isMobile) {
+        buildRing();
+      }
+    });
+
+    buildRing();
+  }
+
   function initProductsPage() {
     var MENU_TABS = [
       { id: 'all', label: 'همه محصولات' },
@@ -1271,6 +1782,19 @@
     var resetBtn = document.getElementById('menu-reset-filters');
     var tabsEl = document.getElementById('menu-category-tabs');
     var gridEl = document.getElementById('menu-products-grid');
+    var pizzaBannerEl = document.getElementById('pizza-rotating-banner');
+    var standardBannerEl = document.getElementById('menu-standard-banner');
+
+    function syncCategoryBanner() {
+      var isPizzas = localState.category === 'pizzas';
+      if (pizzaBannerEl) {
+        pizzaBannerEl.classList.toggle('hidden', !isPizzas);
+        if (isPizzas) initPizzaRotatingBanner(pizzaBannerEl);
+      }
+      if (standardBannerEl) {
+        standardBannerEl.classList.toggle('hidden', isPizzas);
+      }
+    }
 
     function renderTabs() {
       if (!tabsEl) return;
@@ -1292,6 +1816,7 @@
       tabsEl.querySelectorAll('[data-menu-cat]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           localState.category = btn.getAttribute('data-menu-cat');
+          syncCategoryBanner();
           renderTabs();
           renderGrid();
         });
@@ -1404,6 +1929,7 @@
       if (calRange) calRange.value = '2500';
       if (calLabel) calLabel.textContent = 'سقف کالری: تا ' + C.toPersianDigits(2500) + ' کیلوکالری';
       if (spicyCheckbox) spicyCheckbox.checked = false;
+      syncCategoryBanner();
       renderTabs();
       renderGrid();
     }
@@ -1457,6 +1983,7 @@
       resetBtn.addEventListener('click', resetAllFilters);
     }
 
+    syncCategoryBanner();
     renderTabs();
     renderGrid();
   }

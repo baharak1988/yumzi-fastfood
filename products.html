@@ -36,9 +36,15 @@
   >
     <div id="yumzi-navbar"></div>
 
+    <!-- Rotating Pizza Showcase Banner (shown on ?cat=pizzas or پیتزاها tab) -->
+    <section id="pizza-rotating-banner" class="hidden"></section>
+
     <main class="max-w-7xl w-full mx-auto px-6 py-10 flex-grow">
-      <!-- Hero Header -->
-      <div class="relative overflow-hidden rounded-2xl bg-[#1a1c1c] p-6 md:p-10 mb-8 border border-[#504533]/25 flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Standard Hero Header (for non-pizza categories) -->
+      <div
+        id="menu-standard-banner"
+        class="relative overflow-hidden rounded-2xl bg-[#1a1c1c] p-6 md:p-10 mb-8 border border-[#504533]/25 flex flex-col md:flex-row items-center justify-between gap-8"
+      >
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#e2d1ff]/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#f0b209]/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -47,29 +53,6 @@
           <p class="text-[#d4c5ac] text-base leading-relaxed">
             تجربه‌ای بی‌نظیر از طعم‌های اصیل فست‌فود با بالاترین استانداردهای آشپزی مدرن، مواد اولیه ارگانیک و تکنولوژی پخت پیشرفته.
           </p>
-
-          <!-- Search & Filter Bar -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <div class="relative flex-grow">
-              <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9c8f79] text-xl">
-                search
-              </span>
-              <input
-                id="menu-search-input"
-                type="text"
-                placeholder="جستجوی برگر، پیتزا، نوشیدنی..."
-                class="w-full bg-[#1e2020] border border-[#504533]/40 rounded-lg pr-11 pl-4 py-3 text-sm text-[#e2e2e2] placeholder:text-[#9c8f79] focus:outline-none focus:border-[#ffd278] transition-colors"
-              />
-            </div>
-            <button
-              id="menu-filter-toggle"
-              type="button"
-              class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-[#1e2020] border-[#504533]/40 text-[#e2e2e2] hover:border-[#ffd278]"
-            >
-              <span class="material-symbols-outlined text-lg">tune</span>
-              <span>فیلتر پیشرفته</span>
-            </button>
-          </div>
         </div>
 
         <div class="relative z-10 w-full md:w-1/2 h-72 rounded-xl overflow-hidden shadow-2xl border border-[#504533]/25 bg-[#1e2020]">
@@ -80,6 +63,29 @@
             class="w-full h-full object-cover"
           />
         </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <div class="relative flex-grow">
+          <span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-[#9c8f79] text-xl">
+            search
+          </span>
+          <input
+            id="menu-search-input"
+            type="text"
+            placeholder="جستجوی برگر، پیتزا، نوشیدنی..."
+            class="w-full bg-[#1e2020] border border-[#504533]/40 rounded-lg pr-11 pl-4 py-3 text-sm text-[#e2e2e2] placeholder:text-[#9c8f79] focus:outline-none focus:border-[#ffd278] transition-colors"
+          />
+        </div>
+        <button
+          id="menu-filter-toggle"
+          type="button"
+          class="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 bg-[#1e2020] border-[#504533]/40 text-[#e2e2e2] hover:border-[#ffd278]"
+        >
+          <span class="material-symbols-outlined text-lg">tune</span>
+          <span>فیلتر پیشرفته</span>
+        </button>
       </div>
 
       <!-- Collapsible Advanced Filters Panel -->

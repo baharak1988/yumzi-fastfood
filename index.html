@@ -28,7 +28,7 @@
     />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="./assets/js/tailwind-config.js"></script>
-    <link rel="preload" as="image" href="/assets/hero-frames/frame_001.webp" />
+    <link rel="preload" as="image" href="/assets/hero-frames/frame_001.webp?v=2" />
     <link rel="stylesheet" href="./assets/css/styles.css" />
     <script defer src="./assets/js/catalog.js"></script>
     <script defer src="./assets/js/app.js"></script>
@@ -51,9 +51,9 @@
             <div id="hero-3d-stage" class="hero-3d-stage absolute inset-0 w-full h-full">
               <img
                 id="hero-poster-frame"
-                src="/assets/hero-frames/frame_001.webp"
+                src="/assets/hero-frames/frame_001.webp?v=2"
                 alt="برگر ویژه آتشین یامزی"
-                class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+                class="absolute inset-0 w-full h-full object-contain scale-[1.65] -translate-y-[5%] lg:w-[76%] lg:left-0 lg:right-auto lg:scale-100 lg:translate-y-0 lg:object-contain lg:object-[center_56%] pointer-events-none select-none"
               />
               <canvas
                 id="hero-video-canvas"
@@ -66,10 +66,16 @@
           <!-- Seamless Bottom Edge Transition Only (No darkening over the video) -->
           <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-24 z-[2] bg-gradient-to-t from-[#0b0d0d] to-transparent"></div>
 
+          <!-- Mobile Readability Scrim (fades in only when mobile hero text reveals after scrolling video) -->
+          <div
+            id="hero-mobile-text-scrim"
+            class="lg:hidden pointer-events-none absolute inset-x-0 bottom-0 h-[66%] z-[3] bg-gradient-to-t from-[#0b0d0d] via-[#0b0d0d]/85 to-transparent opacity-0"
+          ></div>
+
           <!-- Crisp Foreground Hero Content (outside 3D perspective so text is never blurred) -->
           <div
             id="hero-overlay-content"
-            class="relative z-10 max-w-7xl mx-auto h-full px-7 sm:px-12 lg:px-16 pt-24 pb-16 lg:pb-12 flex flex-col justify-end lg:justify-center pointer-events-none"
+            class="relative z-10 max-w-7xl mx-auto h-full px-7 sm:px-12 lg:px-16 pt-24 pb-16 lg:pb-12 flex flex-col justify-end lg:justify-center pointer-events-none opacity-0 lg:opacity-100"
           >
             <div class="max-w-md xl:max-w-lg space-y-4 md:space-y-5 text-center lg:text-right mx-auto lg:mx-0 pointer-events-auto">
               <p class="text-xs md:text-sm font-semibold text-[#ffd278] tracking-wide">
