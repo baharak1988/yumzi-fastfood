@@ -321,6 +321,14 @@ body {
   transform-origin: center center;
 }
 
+.pizza-rotator-pie-img--fit {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center center;
+}
+
 /* 3D Floating Corner Ingredients */
 .pizza-floating-stage {
   position: absolute;
@@ -371,10 +379,342 @@ body {
   animation: yumziFloat3dB 6.6s ease-in-out infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pizza-float-anim-a,
-  .pizza-float-anim-b {
-    animation: none;
+/* ================= Homepage Final CTA Lightweight 3D Backdrop ================= */
+.cta-3d-stage {
+  position: absolute;
+  inset: 0;
+  perspective: 950px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-3d-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.cta-3d-backdrop {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.42;
+  filter: saturate(1.12) contrast(1.06);
+  transform: translate3d(0, 0, -55px) scale(1.04);
+  animation: yumziOffersKenBurns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes yumziCtaGridScroll {
+  0% {
+    transform: rotateX(68deg) translate3d(0, 0, -30px);
+  }
+  100% {
+    transform: rotateX(68deg) translate3d(0, 48px, -30px);
   }
 }
+
+.cta-3d-grid {
+  position: absolute;
+  left: -35%;
+  right: -35%;
+  bottom: -36%;
+  height: 118%;
+  background-image:
+    linear-gradient(to right, rgba(240, 178, 9, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(240, 178, 9, 0.3) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 24%, transparent 74%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 48%, #000 24%, transparent 74%);
+  transform-origin: center center;
+  animation: yumziCtaGridScroll 5.5s linear infinite;
+  will-change: transform;
+}
+
+@keyframes yumziCtaRingOrbitA {
+  0% {
+    transform: translate3d(-50%, -50%, -15px) rotateX(68deg) rotateY(-10deg) rotateZ(0deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, -15px) rotateX(68deg) rotateY(-10deg) rotateZ(360deg);
+  }
+}
+
+@keyframes yumziCtaRingOrbitB {
+  0% {
+    transform: translate3d(-50%, -50%, -35px) rotateX(62deg) rotateY(12deg) rotateZ(360deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, -35px) rotateX(62deg) rotateY(12deg) rotateZ(0deg);
+  }
+}
+
+.cta-3d-ring-a,
+.cta-3d-ring-b {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  border-radius: 9999px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cta-3d-ring-a {
+  width: min(560px, 86vw);
+  height: min(560px, 86vw);
+  border: 1.5px solid rgba(255, 210, 120, 0.42);
+  box-shadow:
+    inset 0 0 28px rgba(240, 178, 9, 0.14),
+    0 0 28px rgba(240, 178, 9, 0.2);
+  animation: yumziCtaRingOrbitA 24s linear infinite;
+}
+
+.cta-3d-ring-a::after {
+  content: '';
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #ffd278;
+  box-shadow: 0 0 14px #f0b209;
+  transform: translateX(-50%);
+}
+
+.cta-3d-ring-b {
+  width: min(740px, 108vw);
+  height: min(740px, 108vw);
+  border: 1px dashed rgba(240, 178, 9, 0.34);
+  animation: yumziCtaRingOrbitB 34s linear infinite;
+}
+
+.cta-3d-flank {
+  position: absolute;
+  top: 50%;
+  width: 148px;
+  height: 148px;
+  margin-top: -74px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .cta-3d-flank {
+    width: 184px;
+    height: 184px;
+    margin-top: -92px;
+  }
+}
+
+.cta-3d-flank-right {
+  right: 3%;
+  animation: yumziFloat3dA 6s ease-in-out infinite;
+}
+
+.cta-3d-flank-left {
+  left: 3%;
+  animation: yumziFloat3dB 6.8s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .cta-3d-flank-right {
+    right: 5.5%;
+  }
+  .cta-3d-flank-left {
+    left: 5.5%;
+  }
+}
+
+.cta-3d-dish-orb {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  padding: 5px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 224, 140, 0.45), rgba(240, 178, 9, 0.14) 65%, rgba(0, 0, 0, 0.6));
+  border: 1.5px solid rgba(255, 210, 120, 0.48);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.78),
+    0 0 32px rgba(240, 178, 9, 0.22);
+}
+
+.cta-3d-spice {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.72));
+}
+
+@keyframes yumziCtaEmberRise {
+  0% {
+    transform: translate3d(0, 20px, 10px) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--ember-dx, 14px), -140px, 40px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.cta-ember {
+  position: absolute;
+  bottom: 12%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff1be 0%, #f0b209 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(240, 178, 9, 0.65);
+  animation: yumziCtaEmberRise var(--ember-dur, 5.5s) ease-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ================= Offers Page Appetizing 3D Hero Banner ================= */
+.offers-hero-banner {
+  perspective: 1150px;
+}
+
+.offers-hero-parallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@keyframes yumziOffersKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.11) translate3d(-1.4%, -0.9%, 0);
+  }
+}
+
+.offers-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% center;
+  animation: yumziOffersKenBurns 17s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes yumziOffersSteam {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.26;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(-14px, -95px, 0) scale(1.35);
+    opacity: 0;
+  }
+}
+
+.offers-steam {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 236, 195, 0.34) 0%, rgba(255, 210, 120, 0.08) 45%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  animation: yumziOffersSteam var(--steam-dur, 7.2s) ease-in-out infinite;
+  animation-delay: var(--steam-delay, 0s);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@keyframes yumziOffersSheen {
+  0%, 100% {
+    transform: translateX(-110%) skewX(-18deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.28;
+  }
+  70% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.offers-gold-sheen {
+  position: absolute;
+  inset-y: 0;
+  left: 0;
+  width: 36%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 224, 145, 0.12) 50%, transparent 100%);
+  pointer-events: none;
+  animation: yumziOffersSheen 8.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.offers-ember {
+  position: absolute;
+  bottom: 8%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff3c7 0%, #ff9d1c 62%, transparent 100%);
+  box-shadow: 0 0 12px rgba(255, 165, 36, 0.8);
+  animation: yumziCtaEmberRise var(--ember-dur, 5.2s) ease-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.offers-float-cutout {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.75));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pizza-float-anim-a,
+  .pizza-float-anim-b,
+  .cta-3d-backdrop,
+  .cta-3d-flank-right,
+  .cta-3d-flank-left,
+  .cta-3d-grid,
+  .cta-3d-ring-a,
+  .cta-3d-ring-b,
+  .cta-ember,
+  .offers-hero-photo,
+  .offers-steam,
+  .offers-gold-sheen,
+  .offers-ember {
+    animation: none;
+  }
+  .cta-ember,
+  .offers-ember {
+    opacity: 0.25;
+  }
+  .offers-steam {
+    opacity: 0.12;
+  }
+}
+
 

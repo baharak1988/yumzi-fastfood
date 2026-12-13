@@ -27,11 +27,11 @@
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="./assets/js/tailwind-config.js"></script>
+    <script src="./assets/js/tailwind-config.js?v=20261213"></script>
     <link rel="preload" as="image" href="./assets/hero-frames/frame_001.webp?v=2" />
-    <link rel="stylesheet" href="./assets/css/styles.css" />
-    <script defer src="./assets/js/catalog.js"></script>
-    <script defer src="./assets/js/app.js"></script>
+    <link rel="stylesheet" href="./assets/css/styles.css?v=20261213-5" />
+    <script defer src="./assets/js/catalog.js?v=20261213"></script>
+    <script defer src="./assets/js/app.js?v=20261213"></script>
   </head>
   <body
     data-page="home"
@@ -326,17 +326,100 @@
 
       <!-- Final CTA Section -->
       <section class="py-12 px-6 max-w-7xl mx-auto text-center" id="branches">
-        <div class="glass-panel rounded-2xl p-8 md:p-12 relative overflow-hidden border border-[#f0b209]/25">
-          <div class="absolute inset-0 bg-gradient-to-r from-[#f0b209]/10 via-transparent to-[#f0b209]/10 pointer-events-none"></div>
-          <div class="relative z-10 max-w-2xl mx-auto space-y-4">
-            <h2 class="text-2xl md:text-4xl font-bold text-[#e2e2e2]">آماده‌ای شروع کنیم؟</h2>
-            <p class="text-base text-[#d4c5ac]">
+        <div
+          id="cta-3d-card"
+          class="rounded-2xl p-8 sm:p-10 md:p-14 relative overflow-hidden border border-[#f0b209]/40 bg-[#0d0f0f] shadow-[0_26px_70px_-14px_rgba(0,0,0,0.9)]"
+        >
+          <!-- 3D Perspective Stage -->
+          <div class="cta-3d-stage" aria-hidden="true">
+            <div id="cta-3d-tilt" class="cta-3d-tilt">
+              <!-- Warm Culinary Feast Backdrop -->
+              <img
+                src="./assets/images/offers_luxury_feast_hero_1797155216385.jpg"
+                alt=""
+                referrerpolicy="no-referrer"
+                class="cta-3d-backdrop"
+              />
+              <!-- Crisp 3D Perspective Golden Floor Grid & Rings -->
+              <div class="cta-3d-grid"></div>
+              <div class="cta-3d-ring-a"></div>
+              <div class="cta-3d-ring-b"></div>
+
+              <!-- 3D Flanking Floating Culinary Medallions (Desktop & Tablet) -->
+              <div class="cta-3d-flank cta-3d-flank-right hidden md:block">
+                <div class="cta-3d-dish-orb">
+                  <img
+                    src="./assets/images/rings/megatron-burger.webp"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <img
+                  src="./assets/images/ingredients/fourcheese_cheese_wedge.webp?v=20261213-4"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  class="cta-3d-spice -top-4 -left-4 w-12 h-12"
+                />
+              </div>
+
+              <div class="cta-3d-flank cta-3d-flank-left hidden md:block">
+                <div class="cta-3d-dish-orb">
+                  <img
+                    src="./assets/images/pizza_pepperoni_round_1797101622620.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <img
+                  src="./assets/images/ingredients/truffle_basil.webp?v=20261213-4"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  class="cta-3d-spice -bottom-3 -right-3 w-12 h-12"
+                />
+              </div>
+
+              <!-- Mobile Corner Accents -->
+              <img
+                src="./assets/images/ingredients/burger_cheddar_onion.webp?v=20261213-4"
+                alt=""
+                referrerpolicy="no-referrer"
+                class="cta-3d-spice md:hidden top-3 right-3 w-12 h-12 opacity-85"
+              />
+              <img
+                src="./assets/images/ingredients/pepperoni_chili.webp?v=20261213-4"
+                alt=""
+                referrerpolicy="no-referrer"
+                class="cta-3d-spice md:hidden bottom-3 left-3 w-11 h-11 opacity-85"
+              />
+            </div>
+
+            <!-- Rising Warm Embers -->
+            <span class="cta-ember" style="left:14%; --ember-dx:14px; --ember-dur:4.8s; --ember-delay:0s;"></span>
+            <span class="cta-ember" style="left:28%; --ember-dx:-10px; --ember-dur:5.8s; --ember-delay:1.2s;"></span>
+            <span class="cta-ember" style="left:50%; --ember-dx:12px; --ember-dur:4.5s; --ember-delay:0.6s;"></span>
+            <span class="cta-ember" style="left:70%; --ember-dx:-14px; --ember-dur:5.4s; --ember-delay:1.8s;"></span>
+            <span class="cta-ember" style="left:86%; --ember-dx:8px; --ember-dur:5.1s; --ember-delay:0.3s;"></span>
+          </div>
+
+          <!-- Targeted Center Legibility Scrim (keeps sides vivid & text sharp) -->
+          <div
+            class="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_55%_78%_at_50%_50%,rgba(10,12,12,0.88)_0%,rgba(10,12,12,0.62)_58%,rgba(10,12,12,0.28)_100%)]"
+          ></div>
+
+          <div class="relative z-10 max-w-xl mx-auto space-y-4 py-2">
+            <p class="text-xs sm:text-sm font-semibold text-[#ffd278] tracking-wide">
+              طعم لوکس · پخت لحظه‌ای · ارسال سریع
+            </p>
+            <h2 class="text-2xl md:text-4xl font-black text-[#fff8eb] text-balance">آماده‌ای شروع کنیم؟</h2>
+            <p class="text-sm sm:text-base text-[#e4d7be] leading-relaxed">
               همین حالا از منوی شگفت‌انگیز یامزی غذای مورد علاقه خود را انتخاب کنید و تجربه‌ای متفاوت از طعم و کیفیت داشته باشید.
             </p>
             <div class="pt-2">
               <a
                 href="./products.html"
-                class="px-8 py-4 rounded-full bg-[#f0b209] text-[#402d00] text-sm font-bold hover:brightness-110 transition-all shadow-lg inline-flex items-center gap-2"
+                class="px-8 py-4 rounded-full bg-[#f0b209] text-[#2b1d00] text-sm font-extrabold hover:brightness-110 transition-all shadow-[0_14px_32px_-6px_rgba(240,178,9,0.55)] inline-flex items-center gap-2 whitespace-nowrap shrink-0"
               >
                 <span>مشاهده محصولات</span>
                 <span class="material-symbols-outlined text-base">arrow_back</span>

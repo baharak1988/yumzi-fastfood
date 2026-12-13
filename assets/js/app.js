@@ -244,7 +244,7 @@
         textSizes +
         ' font-extrabold tracking-[0.12em] bg-gradient-to-b from-[#fff2c6] via-[#ffd278] to-[#f0b209] bg-clip-text text-transparent" style="font-family: \'Plus Jakarta Sans\', sans-serif">YUMZI</span>' +
         (showSubtitle
-          ? '<span class="hidden sm:block text-[10px] font-medium tracking-[0.18em] text-[#d4c5ac]/85 mt-1 uppercase">LUXURY FAST FOOD</span>'
+          ? '<span class="block text-[10px] sm:text-[11px] font-medium tracking-normal text-[#d4c5ac]/90 mt-1 text-right" dir="rtl" style="font-family: \'Vazirmatn\', system-ui, sans-serif">فست فود یامزی</span>'
           : '') +
         '</span>';
     }
@@ -1251,17 +1251,83 @@
       };
       renderFaqs();
     }
+
+    var ctaCard = document.getElementById('cta-3d-card');
+    var ctaTilt = document.getElementById('cta-3d-tilt');
+    var reducedMotion =
+      global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer =
+      global.matchMedia && global.matchMedia('(pointer: fine)').matches;
+    if (ctaCard && ctaTilt && !reducedMotion && finePointer) {
+      ctaCard.addEventListener('pointermove', function (e) {
+        var rect = ctaCard.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        var ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        ctaTilt.style.transform =
+          'rotateX(' +
+          (-ny * 10).toFixed(2) +
+          'deg) rotateY(' +
+          (nx * 12).toFixed(2) +
+          'deg)';
+      });
+      ctaCard.addEventListener('pointerleave', function () {
+        ctaTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    }
   }
 
-  function initPizzaRotatingBanner(rootEl) {
-    if (!rootEl || rootEl.getAttribute('data-initialized') === '1') return;
-    var pizzas = C.PRODUCTS.filter(function (p) {
-      return p.category === 'pizzas';
-    });
-    if (!pizzas.length) return;
-    rootEl.setAttribute('data-initialized', '1');
+  var activeBannerResizeHandler = null;
 
-    var PIZZA_THEMES = {
+  function renderCategoryRotatingBanner(rootEl, categoryId) {
+    if (!rootEl) return;
+    var catKey = categoryId || 'all';
+    if (rootEl.getAttribute('data-active-cat') === catKey) return;
+
+    var ALL_CURATED_IDS = [
+      'megatron-burger',
+      'neon-truffle-pizza',
+      'philly-cheesesteak-yumzi',
+      'bomb-fries',
+      'cyber-blueberry-elixir',
+      'dark-velvet-lava-cake'
+    ];
+
+    var items;
+    if (catKey === 'all') {
+      items = ALL_CURATED_IDS.map(function (id) {
+        return C.PRODUCTS.find(function (p) {
+          return p.id === id;
+        });
+      }).filter(Boolean);
+      if (!items.length) items = C.PRODUCTS.slice(0, 6);
+    } else {
+      items = C.PRODUCTS.filter(function (p) {
+        return p.category === catKey;
+      });
+    }
+    if (!items.length) return;
+
+    if (activeBannerResizeHandler) {
+      global.removeEventListener('resize', activeBannerResizeHandler);
+      activeBannerResizeHandler = null;
+    }
+
+    rootEl.setAttribute('data-active-cat', catKey);
+
+    var CATEGORY_TAGLINES = {
+      all: 'برگزیده‌های سرآشپز و امضای کلکسیون یامزی',
+      burgers: 'کلکسیون تخصصی برگرهای دست‌ساز یامزی',
+      pizzas: 'کلکسیون تخصصی پیتزاهای دست‌ساز یامزی',
+      sandwiches: 'ساندویچ‌های پرملات، استیک گریل و اسلایدرهای یامزی',
+      appetizers: 'پیش‌غذاهای ترد، سیب‌زمینی‌های بمب و سالاد گورمه',
+      chicken: 'مرغ‌های سوخاری طلایی، استریپس و بال بوفالوی یامزی',
+      drinks: 'اکسیرهای کهکشانی، موهیتوهای طبیعی و شیک‌های دست‌ساز',
+      desserts: 'دسرهای شکلاتی گرم، چیزکیک کارامل و شیرینی‌های ویژه',
+      combos: 'پکیج‌های اقتصادی، کمبوهای دونفره و ضیافت‌های VIP'
+    };
+
+    var ITEM_THEMES = {
+      // Pizzas (round full-bleed pies)
       'neon-truffle-pizza': {
         shortName: 'ترافل نئون',
         gradient: 'linear-gradient(135deg, #2a1c03 0%, #7d5307 52%, #130e05 100%)',
@@ -1270,7 +1336,8 @@
         btnBorder: 'rgba(255, 224, 140, 0.5)',
         btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
         accent: '#ffd278',
-        roundImage: './assets/images/pizza_truffle_round_1797101621749.jpg'
+        roundImage: './assets/images/pizza_truffle_round_1797101621749.jpg',
+        isRoundPie: true
       },
       'pepperoni-pizza': {
         shortName: 'پیتزا پپرونی',
@@ -1280,7 +1347,8 @@
         btnBorder: 'rgba(255, 140, 148, 0.45)',
         btnShadow: '0 12px 28px -6px rgba(181, 18, 27, 0.72)',
         accent: '#ff8e95',
-        roundImage: './assets/images/pizza_pepperoni_round_1797101622620.jpg'
+        roundImage: './assets/images/pizza_pepperoni_round_1797101622620.jpg',
+        isRoundPie: true
       },
       'pepperoni-light-special': {
         shortName: 'پپرونی لایت',
@@ -1290,7 +1358,8 @@
         btnBorder: 'rgba(255, 168, 125, 0.45)',
         btnShadow: '0 12px 28px -6px rgba(198, 59, 16, 0.7)',
         accent: '#ffa47a',
-        roundImage: './assets/images/pizza_spicy_light_round_1797101622600.jpg'
+        roundImage: './assets/images/pizza_spicy_light_round_1797101622600.jpg',
+        isRoundPie: true
       },
       'four-cheese-pizza': {
         shortName: 'چهار پنیر',
@@ -1300,39 +1369,554 @@
         btnBorder: 'rgba(255, 232, 148, 0.55)',
         btnShadow: '0 12px 28px -6px rgba(201, 131, 8, 0.68)',
         accent: '#ffe07d',
-        roundImage: './assets/images/pizza_four_cheese_round_1797101623055.jpg'
+        roundImage: './assets/images/pizza_four_cheese_round_1797101623055.jpg',
+        isRoundPie: true
+      },
+      // Burgers
+      'megatron-burger': {
+        shortName: 'برگر مگاترون',
+        gradient: 'linear-gradient(135deg, #3c2404 0%, #a86a07 52%, #140b01 100%)',
+        btnBg: 'linear-gradient(135deg, #f3c44b 0%, #c8870b 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
+        accent: '#ffd278',
+        roundImage: './assets/images/rings/megatron-burger.webp',
+        isRoundPie: true
+      },
+      'golden-wagyu-burger': {
+        shortName: 'گلدن واگیو',
+        gradient: 'linear-gradient(135deg, #2a1d03 0%, #8a610b 52%, #0f0b02 100%)',
+        btnBg: 'linear-gradient(135deg, #ffd147 0%, #c98406 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 232, 148, 0.55)',
+        btnShadow: '0 12px 28px -6px rgba(201, 132, 6, 0.68)',
+        accent: '#ffe07d',
+        roundImage: './assets/images/rings/golden-wagyu-burger.webp',
+        isRoundPie: true
+      },
+      'luxury-double-truffle': {
+        shortName: 'دوبل ترافل',
+        gradient: 'linear-gradient(135deg, #261808 0%, #6e4418 52%, #110b04 100%)',
+        btnBg: 'linear-gradient(135deg, #eab661 0%, #a86b18 100%)',
+        btnText: '#231402',
+        btnBorder: 'rgba(255, 214, 148, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(168, 107, 24, 0.65)',
+        accent: '#f5cc86',
+        roundImage: './assets/images/rings/luxury-double-truffle.webp',
+        isRoundPie: true
+      },
+      'special-double-burger': {
+        shortName: 'دوبل مخصوص',
+        gradient: 'linear-gradient(135deg, #4f1308 0%, #ad3113 52%, #190502 100%)',
+        btnBg: 'linear-gradient(135deg, #f05a28 0%, #b02809 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 165, 130, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(176, 40, 9, 0.7)',
+        accent: '#ff9d78',
+        roundImage: './assets/images/rings/special-double-burger.webp',
+        isRoundPie: true
+      },
+      'chicken-burger': {
+        shortName: 'چیکن برگر',
+        gradient: 'linear-gradient(135deg, #593102 0%, #bf6f09 52%, #1c0f01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffca4f 0%, #cf8208 100%)',
+        btnText: '#261700',
+        btnBorder: 'rgba(255, 222, 138, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(207, 130, 8, 0.68)',
+        accent: '#ffd87a',
+        roundImage: './assets/images/rings/chicken-burger.webp',
+        isRoundPie: true
+      },
+      'obsidian-smashed-burger': {
+        shortName: 'اسمَش ابسیدین',
+        gradient: 'linear-gradient(135deg, #3d0a0e 0%, #8e1b22 52%, #140305 100%)',
+        btnBg: 'linear-gradient(135deg, #e9444c 0%, #9b141c 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 148, 154, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(155, 20, 28, 0.7)',
+        accent: '#ff949a',
+        roundImage: './assets/images/rings/obsidian-smashed-burger.webp',
+        isRoundPie: true
+      },
+      // Sandwiches
+      'galaxy-slider-trio': {
+        shortName: 'اسلایدر سه‌گانه',
+        gradient: 'linear-gradient(135deg, #281047 0%, #6a2eb8 52%, #10061c 100%)',
+        btnBg: 'linear-gradient(135deg, #b88cff 0%, #7132c7 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(210, 184, 255, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(113, 50, 199, 0.7)',
+        accent: '#d5bdff',
+        roundImage: './assets/images/rings/galaxy-slider-trio.webp',
+        isRoundPie: true
+      },
+      'smoked-crispy-chicken-burger': {
+        shortName: 'مرغ دودی',
+        gradient: 'linear-gradient(135deg, #4d1c07 0%, #b84712 52%, #170802 100%)',
+        btnBg: 'linear-gradient(135deg, #ff8d4d 0%, #c2450c 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 178, 138, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(194, 69, 12, 0.7)',
+        accent: '#ffb28a',
+        roundImage: './assets/images/rings/smoked-crispy-chicken-burger.webp',
+        isRoundPie: true
+      },
+      'philly-cheesesteak-yumzi': {
+        shortName: 'فیلی چیز استیک',
+        gradient: 'linear-gradient(135deg, #4d2b02 0%, #b56c07 52%, #170d01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffca47 0%, #c97f06 100%)',
+        btnText: '#261700',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(201, 127, 6, 0.68)',
+        accent: '#ffd875',
+        roundImage: './assets/images/rings/philly-cheesesteak-yumzi.webp',
+        isRoundPie: true
+      },
+      'club-avocado-sandwich': {
+        shortName: 'کلاب آووکادو',
+        gradient: 'linear-gradient(135deg, #0d3b23 0%, #1d7a47 52%, #05170d 100%)',
+        btnBg: 'linear-gradient(135deg, #6fe39e 0%, #238f52 100%)',
+        btnText: '#042412',
+        btnBorder: 'rgba(158, 247, 194, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(35, 143, 82, 0.68)',
+        accent: '#8ef0b5',
+        roundImage: './assets/images/rings/club-avocado-sandwich.webp',
+        isRoundPie: true
+      },
+      // Appetizers
+      'bomb-fries': {
+        shortName: 'سیب‌زمینی بمب',
+        gradient: 'linear-gradient(135deg, #5c2602 0%, #c95d06 52%, #1c0b01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffb238 0%, #cf6906 100%)',
+        btnText: '#291400',
+        btnBorder: 'rgba(255, 206, 120, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(207, 105, 6, 0.7)',
+        accent: '#ffc96e',
+        roundImage: './assets/images/rings/bomb-fries.webp',
+        isRoundPie: true
+      },
+      'truffle-parmesan-fries': {
+        shortName: 'سیب‌زمینی ترافل',
+        gradient: 'linear-gradient(135deg, #2e220a 0%, #7a5b1d 52%, #120d03 100%)',
+        btnBg: 'linear-gradient(135deg, #f5cf6e 0%, #b5841d 100%)',
+        btnText: '#241902',
+        btnBorder: 'rgba(255, 228, 156, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(181, 132, 29, 0.65)',
+        accent: '#ffe08f',
+        roundImage: './assets/images/rings/truffle-parmesan-fries.webp',
+        isRoundPie: true
+      },
+      'crispy-onion-rings': {
+        shortName: 'پیاز سوخاری',
+        gradient: 'linear-gradient(135deg, #543003 0%, #ba6d0a 52%, #1a0f01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffc84d 0%, #c97808 100%)',
+        btnText: '#261600',
+        btnBorder: 'rgba(255, 219, 138, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(201, 120, 8, 0.68)',
+        accent: '#ffd77a',
+        roundImage: './assets/images/rings/crispy-onion-rings.webp',
+        isRoundPie: true
+      },
+      'caesar-crispy-salad': {
+        shortName: 'سالاد سزار',
+        gradient: 'linear-gradient(135deg, #16381c 0%, #32733b 52%, #08170a 100%)',
+        btnBg: 'linear-gradient(135deg, #8be374 0%, #3d8c37 100%)',
+        btnText: '#082107',
+        btnBorder: 'rgba(178, 245, 162, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(61, 140, 55, 0.68)',
+        accent: '#a4f090',
+        roundImage: './assets/images/rings/caesar-crispy-salad.webp',
+        isRoundPie: true
+      },
+      // Chicken
+      'chicken-strips': {
+        shortName: 'چیکن استریپس',
+        gradient: 'linear-gradient(135deg, #5c3802 0%, #c77e08 52%, #1c1101 100%)',
+        btnBg: 'linear-gradient(135deg, #ffd152 0%, #cf8308 100%)',
+        btnText: '#261700',
+        btnBorder: 'rgba(255, 224, 138, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(207, 131, 8, 0.68)',
+        accent: '#ffde7d',
+        roundImage: './assets/images/rings/chicken-strips.webp',
+        isRoundPie: true
+      },
+      'buffalo-honey-wings': {
+        shortName: 'بال بوفالو',
+        gradient: 'linear-gradient(135deg, #5c0b09 0%, #b82218 52%, #1c0302 100%)',
+        btnBg: 'linear-gradient(135deg, #ff624d 0%, #ba2314 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 152, 138, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(186, 35, 20, 0.72)',
+        accent: '#ff9788',
+        roundImage: './assets/images/rings/buffalo-honey-wings.webp',
+        isRoundPie: true
+      },
+      'golden-chicken-bucket': {
+        shortName: 'باکس سوخاری',
+        gradient: 'linear-gradient(135deg, #4f2704 0%, #ad5b0a 52%, #190c01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffba42 0%, #c76e08 100%)',
+        btnText: '#261500',
+        btnBorder: 'rgba(255, 210, 130, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(199, 110, 8, 0.68)',
+        accent: '#ffcc75',
+        roundImage: './assets/images/rings/golden-chicken-bucket.webp',
+        isRoundPie: true
+      },
+      'spicy-mexican-tenders': {
+        shortName: 'فیله مکزیکی',
+        gradient: 'linear-gradient(135deg, #661205 0%, #c4300c 52%, #1f0501 100%)',
+        btnBg: 'linear-gradient(135deg, #ff6e42 0%, #c23008 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 162, 130, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(194, 48, 8, 0.72)',
+        accent: '#ffa282',
+        roundImage: './assets/images/rings/spicy-mexican-tenders.webp',
+        isRoundPie: true
+      },
+      // Drinks
+      'cyber-blueberry-elixir': {
+        shortName: 'کوکتل بلوبری',
+        gradient: 'linear-gradient(135deg, #12164f 0%, #3a36a8 52%, #07081f 100%)',
+        btnBg: 'linear-gradient(135deg, #8fa8ff 0%, #4b47c9 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(176, 194, 255, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(75, 71, 201, 0.72)',
+        accent: '#adc0ff',
+        roundImage: './assets/images/rings/cyber-blueberry-elixir.webp',
+        isRoundPie: true
+      },
+      'galaxy-mint-mojito': {
+        shortName: 'موهیتو کهکشانی',
+        gradient: 'linear-gradient(135deg, #073d2c 0%, #11875f 52%, #021710 100%)',
+        btnBg: 'linear-gradient(135deg, #5cf2b6 0%, #149e6a 100%)',
+        btnText: '#032618',
+        btnBorder: 'rgba(148, 252, 210, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(20, 158, 106, 0.68)',
+        accent: '#7ef7c7',
+        roundImage: './assets/images/rings/galaxy-mint-mojito.webp',
+        isRoundPie: true
+      },
+      'saffron-mango-elixir': {
+        shortName: 'زعفران و انبه',
+        gradient: 'linear-gradient(135deg, #663300 0%, #d47d04 52%, #1f0f00 100%)',
+        btnBg: 'linear-gradient(135deg, #ffd24d 0%, #d97b04 100%)',
+        btnText: '#291600',
+        btnBorder: 'rgba(255, 224, 130, 0.55)',
+        btnShadow: '0 12px 28px -6px rgba(217, 123, 4, 0.7)',
+        accent: '#ffde78',
+        roundImage: './assets/images/rings/saffron-mango-elixir.webp',
+        isRoundPie: true
+      },
+      'dark-hazelnut-shake': {
+        shortName: 'شیک فندق',
+        gradient: 'linear-gradient(135deg, #2b160c 0%, #6e391f 52%, #120804 100%)',
+        btnBg: 'linear-gradient(135deg, #eab686 0%, #a66235 100%)',
+        btnText: '#211005',
+        btnBorder: 'rgba(247, 206, 168, 0.48)',
+        btnShadow: '0 12px 28px -6px rgba(166, 98, 53, 0.65)',
+        accent: '#f2c8a0',
+        roundImage: './assets/images/rings/dark-hazelnut-shake.webp',
+        isRoundPie: true
+      },
+      // Desserts
+      'dark-velvet-lava-cake': {
+        shortName: 'کیک لاوا طلایی',
+        gradient: 'linear-gradient(135deg, #291409 0%, #6b3516 52%, #100703 100%)',
+        btnBg: 'linear-gradient(135deg, #f3c44b 0%, #b8770b 100%)',
+        btnText: '#241500',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(184, 119, 11, 0.68)',
+        accent: '#ffd278',
+        roundImage: './assets/images/rings/dark-velvet-lava-cake.webp',
+        isRoundPie: true
+      },
+      'salted-caramel-cheesecake': {
+        shortName: 'چیزکیک کارامل',
+        gradient: 'linear-gradient(135deg, #4d2606 0%, #ab5b11 52%, #170b02 100%)',
+        btnBg: 'linear-gradient(135deg, #ffbe5e 0%, #c46b10 100%)',
+        btnText: '#261300',
+        btnBorder: 'rgba(255, 212, 148, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(196, 107, 16, 0.68)',
+        accent: '#ffd08a',
+        roundImage: './assets/images/rings/salted-caramel-cheesecake.webp',
+        isRoundPie: true
+      },
+      'double-fudge-brownie': {
+        shortName: 'براونی شکلاتی',
+        gradient: 'linear-gradient(135deg, #26130d 0%, #5e2f20 52%, #0f0705 100%)',
+        btnBg: 'linear-gradient(135deg, #ebb082 0%, #9c5633 100%)',
+        btnText: '#210e06',
+        btnBorder: 'rgba(245, 198, 162, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(156, 86, 51, 0.68)',
+        accent: '#f2c39e',
+        roundImage: './assets/images/rings/double-fudge-brownie.webp',
+        isRoundPie: true
+      },
+      // Combos
+      'royal-yumzi-combo': {
+        shortName: 'کمبو رویال',
+        gradient: 'linear-gradient(135deg, #2b1d03 0%, #855a07 52%, #120c01 100%)',
+        btnBg: 'linear-gradient(135deg, #f3c44b 0%, #c8870b 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 224, 140, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
+        accent: '#ffd278',
+        roundImage: './assets/images/rings/royal-yumzi-combo.webp',
+        isRoundPie: true
+      },
+      'megatron-duo-combo': {
+        shortName: 'کمبو مگاترون',
+        gradient: 'linear-gradient(135deg, #471408 0%, #9c3214 52%, #170602 100%)',
+        btnBg: 'linear-gradient(135deg, #ff934f 0%, #bf4215 100%)',
+        btnText: '#ffffff',
+        btnBorder: 'rgba(255, 182, 138, 0.45)',
+        btnShadow: '0 12px 28px -6px rgba(191, 66, 21, 0.7)',
+        accent: '#ffb282',
+        roundImage: './assets/images/rings/megatron-duo-combo.webp',
+        isRoundPie: true
+      },
+      'crispy-chicken-feast-combo': {
+        shortName: 'کمبو سوخاری',
+        gradient: 'linear-gradient(135deg, #572903 0%, #bd5e08 52%, #1a0c01 100%)',
+        btnBg: 'linear-gradient(135deg, #ffc542 0%, #cc7006 100%)',
+        btnText: '#261400',
+        btnBorder: 'rgba(255, 216, 128, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(204, 112, 6, 0.68)',
+        accent: '#ffd675',
+        roundImage: './assets/images/rings/crispy-chicken-feast-combo.webp',
+        isRoundPie: true
+      },
+      'truffle-pizza-party-combo': {
+        shortName: 'کمبو پیتزا VIP',
+        gradient: 'linear-gradient(135deg, #2c182e 0%, #753c52 52%, #120812 100%)',
+        btnBg: 'linear-gradient(135deg, #ffd278 0%, #c48018 100%)',
+        btnText: '#241600',
+        btnBorder: 'rgba(255, 224, 156, 0.5)',
+        btnShadow: '0 12px 28px -6px rgba(196, 128, 24, 0.65)',
+        accent: '#ffd98a',
+        roundImage: './assets/images/rings/truffle-pizza-party-combo.webp',
+        isRoundPie: true
       }
     };
 
-    function getCornerIngredientsMarkup(pizzaId) {
-      var sets = {
-        'neon-truffle-pizza': [
-          { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'برش قارچ کرمینی تازه' },
-          { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'ترافل سیاه ورقه‌ای' },
-          { src: './assets/images/ingredients/truffle_basil.webp', alt: 'ریحان تازه' },
-          { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان ورقه‌ای' }
-        ],
-        'pepperoni-pizza': [
-          { src: './assets/images/ingredients/pepperoni_pepperoni.webp', alt: 'پپرونی ترد تنوری' },
-          { src: './assets/images/ingredients/pepperoni_tomato.webp', alt: 'گوجه گیلاسی تازه' },
-          { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل قرمز تازه' },
-          { src: './assets/images/ingredients/pepperoni_cheese_oregano.webp', alt: 'پنیر چدار و ارگانو' }
-        ],
-        'pepperoni-light-special': [
-          { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'هالوپینو تازه' },
-          { src: './assets/images/ingredients/spicylight_lean_pep.webp', alt: 'پپرونی کم‌چرب ادویه‌دار' },
-          { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'سبزیجات معطر تازه' },
-          { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'گوجه کبابی و پول‌بیبر' }
-        ],
-        'four-cheese-pizza': [
-          { src: './assets/images/ingredients/fourcheese_cheese_wedge.webp', alt: 'پنیر چدار و امنتال' },
-          { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر کاراملی برشته' },
-          { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان و بلو چیز' },
-          { src: './assets/images/ingredients/fourcheese_basil.webp', alt: 'برگ‌های ریحان تازه' }
-        ]
-      };
+    var ITEM_INGREDIENTS = {
+      // Pizzas
+      'neon-truffle-pizza': [
+        { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'برش قارچ کرمینی تازه' },
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'ترافل سیاه ورقه‌ای' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'ریحان تازه' },
+        { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان ورقه‌ای' }
+      ],
+      'pepperoni-pizza': [
+        { src: './assets/images/ingredients/pepperoni_pepperoni.webp', alt: 'پپرونی ترد تنوری' },
+        { src: './assets/images/ingredients/pepperoni_tomato.webp', alt: 'گوجه گیلاسی تازه' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل قرمز تازه' },
+        { src: './assets/images/ingredients/pepperoni_cheese_oregano.webp', alt: 'پنیر چدار و ارگانو' }
+      ],
+      'pepperoni-light-special': [
+        { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'هالوپینو تازه' },
+        { src: './assets/images/ingredients/spicylight_lean_pep.webp', alt: 'پپرونی کم‌چرب ادویه‌دار' },
+        { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'سبزیجات معطر تازه' },
+        { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'گوجه کبابی و پول‌بیبر' }
+      ],
+      'four-cheese-pizza': [
+        { src: './assets/images/ingredients/fourcheese_cheese_wedge.webp', alt: 'پنیر چدار و امنتال' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر کاراملی برشته' },
+        { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان و بلو چیز' },
+        { src: './assets/images/ingredients/fourcheese_basil.webp', alt: 'برگ‌های ریحان تازه' }
+      ],
+      // Burgers
+      'megatron-burger': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر گودا و پیاز کاراملی' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'کاهو فرانسوی و گوجه تازه' },
+        { src: './assets/images/ingredients/pepperoni_cheese_oregano.webp', alt: 'چاشنی دودی و پنیر' },
+        { src: './assets/images/ingredients/chicken_jalapeno_crouton.webp', alt: 'فلفل ترد و ادویه' }
+      ],
+      'golden-wagyu-burger': [
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'ورقه‌های ترافل سیاه' },
+        { src: './assets/images/ingredients/fourcheese_cheese_wedge.webp', alt: 'پنیر گودای کهنه' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'سبزیجات ارگانیک تازه' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر طلایی برشته' }
+      ],
+      'luxury-double-truffle': [
+        { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'قارچ‌های جنگلی تازه' },
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'قارچ ترافل سیاه' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر چدار کهنه' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'میکروگرین تازه' }
+      ],
+      'special-double-burger': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پیاز کاراملی و پنیر' },
+        { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'قارچ تازه تفت‌داده‌شده' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'گوجه و کاهو تازه' },
+        { src: './assets/images/ingredients/pepperoni_cheese_oregano.webp', alt: 'پنیر گودا' }
+      ],
+      'chicken-burger': [
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'کاهو و گوجه‌فرنگی تازه' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر چدار ذوب‌شده' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر معطر تازه' },
+        { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'سبزیجات معطر' }
+      ],
+      'obsidian-smashed-burger': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر چدار آمریکایی و پیاز کاراملی' },
+        { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'هالوپینو تازه' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'ادویه فلفلی دودی' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'گوجه و کاهوی تازه' }
+      ],
+      // Sandwiches
+      'galaxy-slider-trio': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر چدار و پیاز برشته' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'سبزیجات و گوجه تازه' },
+        { src: './assets/images/ingredients/chicken_jalapeno_crouton.webp', alt: 'هالوپینو تند' },
+        { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پنیر هالومی و پارمزان' }
+      ],
+      'smoked-crispy-chicken-burger': [
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'کاهو کرانچی و گوجه' },
+        { src: './assets/images/ingredients/fourcheese_cheese_wedge.webp', alt: 'پنیر گودا و چدار' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر دودی آیولی' },
+        { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'چاشنی باربیکیو دودی' }
+      ],
+      'philly-cheesesteak-yumzi': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پیاز کاراملی و چدار کهنه' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'آویشن و ریحان تازه' },
+        { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'قارچ گریل' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر تفت‌داده‌شده' }
+      ],
+      'club-avocado-sandwich': [
+        { src: './assets/images/ingredients/sandwich_avocado.webp', alt: 'ورقه‌های آووکادو تازه' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'کاهو فرانسوی و گوجه' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی کناری طلایی' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'آیولی سیر دست‌ساز' }
+      ],
+      // Appetizers
+      'bomb-fries': [
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی برشته ترد' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر چدار غلیظ' },
+        { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'هالوپینو تازه' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل و ادویه یامزی' }
+      ],
+      'truffle-parmesan-fries': [
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی دست‌چین برشته' },
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'ترافل سیاه ایتالیایی' },
+        { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پارمزان ۲۴ ماهه' },
+        { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'رزماری و سبزیجات معطر' }
+      ],
+      'crispy-onion-rings': [
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'حلقه‌های پیاز سوخاری طلایی' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پیاز شیرین و دیپ پنیر' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'ادویه چیپوتله دودی' },
+        { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'پول‌بیبر و ادویه تند' }
+      ],
+      'caesar-crispy-salad': [
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'کاهو رسمی ترد' },
+        { src: './assets/images/ingredients/chicken_jalapeno_crouton.webp', alt: 'نان کروتان سیر تست‌شده' },
+        { src: './assets/images/ingredients/fourcheese_parmesan_blue.webp', alt: 'پنیر پارمزان ورقه‌ای' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سیر سس سزار' }
+      ],
+      // Chicken
+      'chicken-strips': [
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'سس عسل و کنجد' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی تنوری ترد' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سس سیر و عسل' },
+        { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'ادویه و سبزیجات تازه' }
+      ],
+      'buffalo-honey-wings': [
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'عسل طبیعی و کنجد برشته' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل چیلی بوفالو' },
+        { src: './assets/images/ingredients/spicylight_jalapeno.webp', alt: 'فلفل تند مکزیکی' },
+        { src: './assets/images/ingredients/spicylight_basil_oregano.webp', alt: 'پیازچه و سبزیجات معطر' }
+      ],
+      'golden-chicken-bucket': [
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'کنجد سفید و گلیز عسل' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی سوخاری ترد' },
+        { src: './assets/images/ingredients/fourcheese_garlic.webp', alt: 'سس سیر اختصاصی' },
+        { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'سس باربیکیو دودی' }
+      ],
+      'spicy-mexican-tenders': [
+        { src: './assets/images/ingredients/chicken_jalapeno_crouton.webp', alt: 'فلفل هالوپینو تازه' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'فلفل کاین و چیلی' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'دیپ پنیر چدار گرم' },
+        { src: './assets/images/ingredients/spicylight_tomato_flakes.webp', alt: 'پاپریکا دودی' }
+      ],
+      // Drinks
+      'cyber-blueberry-elixir': [
+        { src: './assets/images/ingredients/drink_blueberries_ice.webp', alt: 'بلوبری تازه ارگانیک' },
+        { src: './assets/images/ingredients/drink_mint_lime.webp', alt: 'برگ نعنای تازه و لیمو' },
+        { src: './assets/images/ingredients/dessert_raspberry_mint.webp', alt: 'میوه‌های جنگلی و نعنا' },
+        { src: './assets/images/ingredients/fourcheese_basil.webp', alt: 'برگ‌های معطر تازه' }
+      ],
+      'galaxy-mint-mojito': [
+        { src: './assets/images/ingredients/drink_mint_lime.webp', alt: 'لیموترش تازه و نعنا' },
+        { src: './assets/images/ingredients/drink_blueberries_ice.webp', alt: 'بلوبری خنک تازه' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'برگ‌های سبز معطر' },
+        { src: './assets/images/ingredients/sandwich_avocado.webp', alt: 'طراوت سبز مرکبات' }
+      ],
+      'saffron-mango-elixir': [
+        { src: './assets/images/ingredients/drink_mango_saffron.webp', alt: 'انبه تازه و زعفران قائنات' },
+        { src: './assets/images/ingredients/drink_mint_lime.webp', alt: 'لیمو و نعنای خنک' },
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'شهد طبیعی طلایی' },
+        { src: './assets/images/ingredients/drink_blueberries_ice.webp', alt: 'بلوبری ارگانیک' }
+      ],
+      'dark-hazelnut-shake': [
+        { src: './assets/images/ingredients/drink_hazelnut_choco.webp', alt: 'فندق برشته و شکلات تلخ' },
+        { src: './assets/images/ingredients/dessert_walnut_caramel.webp', alt: 'کارامل و مغز برشته' },
+        { src: './assets/images/ingredients/dessert_raspberry_mint.webp', alt: 'تمشک و نعنای تازه' },
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'پودر کاکائوی تیره' }
+      ],
+      // Desserts
+      'dark-velvet-lava-cake': [
+        { src: './assets/images/ingredients/drink_hazelnut_choco.webp', alt: 'شکلات تلخ ۷۰٪ بلژیکی' },
+        { src: './assets/images/ingredients/dessert_raspberry_mint.webp', alt: 'تمشک تازه و نعنا' },
+        { src: './assets/images/ingredients/dessert_walnut_caramel.webp', alt: 'فندق کاراملیزه و گردو' },
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'عطر طلایی کارامل' }
+      ],
+      'salted-caramel-cheesecake': [
+        { src: './assets/images/ingredients/dessert_walnut_caramel.webp', alt: 'سالتد کارامل و مغز برشته' },
+        { src: './assets/images/ingredients/drink_hazelnut_choco.webp', alt: 'فندق بو داده' },
+        { src: './assets/images/ingredients/dessert_raspberry_mint.webp', alt: 'برگ نعنای تازه' },
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'شهد کاراملی' }
+      ],
+      'double-fudge-brownie': [
+        { src: './assets/images/ingredients/dessert_walnut_caramel.webp', alt: 'مغز گردوی تازه و تافی' },
+        { src: './assets/images/ingredients/drink_hazelnut_choco.webp', alt: 'شکلات کاکائویی خالص' },
+        { src: './assets/images/ingredients/dessert_raspberry_mint.webp', alt: 'تمشک و نعنا' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'برگ تازه گارنیش' }
+      ],
+      // Combos
+      'royal-yumzi-combo': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'برگر دوبل با پنیر کهنه' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی دست‌چین' },
+        { src: './assets/images/ingredients/drink_blueberries_ice.webp', alt: 'کوکتل طبیعی بلوبری' },
+        { src: './assets/images/ingredients/truffle_truffle.webp', alt: 'عطر ترافل سیاه' }
+      ],
+      'megatron-duo-combo': [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'دبل برگر مگاترون' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی و حلقه‌پیاز سوخاری' },
+        { src: './assets/images/ingredients/drink_mint_lime.webp', alt: 'موهیتو کهکشانی' },
+        { src: './assets/images/ingredients/drink_mango_saffron.webp', alt: 'اکسیر زعفران انبه' }
+      ],
+      'crispy-chicken-feast-combo': [
+        { src: './assets/images/ingredients/chicken_honey_sesame.webp', alt: 'مرغ سوخاری طلایی' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'سیب‌زمینی بمب پنیری' },
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'دیپ پنیر چدار' },
+        { src: './assets/images/ingredients/drink_mint_lime.webp', alt: 'نوشیدنی خنک' }
+      ],
+      'truffle-pizza-party-combo': [
+        { src: './assets/images/ingredients/truffle_mushroom.webp', alt: 'پیتزا ترافل ۳۶ سانتی' },
+        { src: './assets/images/ingredients/appetizer_fries_rings.webp', alt: 'حلقه‌پیاز سوخاری' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'سالاد سزار گورمه' },
+        { src: './assets/images/ingredients/drink_blueberries_ice.webp', alt: 'کوکتل اکسیر یامزی' }
+      ]
+    };
 
-      var items = sets[pizzaId] || sets['neon-truffle-pizza'];
+    function getCornerIngredientsMarkup(itemId) {
+      var fallbackSet = [
+        { src: './assets/images/ingredients/burger_cheddar_onion.webp', alt: 'پنیر و مواد تازه' },
+        { src: './assets/images/ingredients/burger_lettuce_tomato.webp', alt: 'سبزیجات تازه' },
+        { src: './assets/images/ingredients/truffle_basil.webp', alt: 'ریحان تازه' },
+        { src: './assets/images/ingredients/pepperoni_chili.webp', alt: 'چاشنی دست‌ساز' }
+      ];
+      var cornerItems = ITEM_INGREDIENTS[itemId] || fallbackSet;
       var positions = [
         'top-[164px] sm:top-10 right-3 sm:right-14 md:right-20 lg:right-36 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a',
         'top-[164px] sm:top-10 left-3 sm:left-14 md:left-20 lg:left-36 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-b',
@@ -1340,14 +1924,15 @@
         'bottom-3 sm:bottom-6 left-3 sm:left-14 md:left-24 w-14 h-14 sm:w-28 sm:h-28 md:w-32 md:h-32 pizza-float-anim-a'
       ];
 
-      return items
+      return cornerItems
         .map(function (item, idx) {
+          var cleanSrc = item.src + (item.src.indexOf('?') === -1 ? '?v=20261213-4' : '');
           return (
             '<div class="pizza-float-slot ' +
             positions[idx] +
             '">' +
             '<img src="' +
-            item.src +
+            cleanSrc +
             '" alt="' +
             item.alt +
             '" referrerpolicy="no-referrer" loading="eager" class="pizza-float-img" />' +
@@ -1357,23 +1942,25 @@
         .join('');
     }
 
-    var slides = pizzas.map(function (p) {
-      var theme = PIZZA_THEMES[p.id] || {
-        shortName: p.name,
+    var slides = items.map(function (p) {
+      var theme = ITEM_THEMES[p.id] || {
+        shortName: p.name.split(' ').slice(0, 2).join(' '),
         gradient: 'linear-gradient(135deg, #4b2d00 0%, #b87a08 52%, #1a1204 100%)',
         btnBg: 'linear-gradient(135deg, #f3c44b 0%, #c8870b 100%)',
         btnText: '#241600',
         btnBorder: 'rgba(255, 224, 140, 0.5)',
         btnShadow: '0 12px 28px -6px rgba(200, 135, 11, 0.65)',
         accent: '#ffd278',
-        roundImage: p.image
+        roundImage: p.image,
+        isRoundPie: false
       };
       return {
         product: p,
         name: p.name,
-        shortName: theme.shortName,
+        shortName: theme.shortName || p.name,
         desc: p.description || p.subtitle,
         image: theme.roundImage || p.image,
+        isRoundPie: Boolean(theme.isRoundPie),
         gradient: theme.gradient,
         btnBg: theme.btnBg,
         btnText: theme.btnText,
@@ -1383,31 +1970,37 @@
       };
     });
 
+    var bannerTagline = CATEGORY_TAGLINES[catKey] || CATEGORY_TAGLINES.all;
+
     rootEl.innerHTML =
       '<div class="pizza-rotator-stage" dir="rtl">' +
       '<div id="pizza-bg-overlay" class="pizza-rotator-bg"></div>' +
       '<div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-b from-[#0b0d0d]/70 via-transparent to-[#0b0d0d]"></div>' +
       '<div id="pizza-floating-ingredients" class="pizza-floating-stage" aria-hidden="true"></div>' +
       '<div class="relative z-10 max-w-2xl mx-auto pt-6 sm:pt-8 px-6 text-center space-y-3">' +
-      '<p id="pizza-rotator-tagline" class="text-[11px] sm:text-xs font-semibold text-[#ffd278] tracking-wide transition-colors duration-500">کلکسیون تخصصی پیتزاهای دست‌ساز یامزی</p>' +
+      '<p id="pizza-rotator-tagline" class="text-[11px] sm:text-xs font-semibold text-[#ffd278] tracking-wide transition-colors duration-500">' +
+      C.escapeHtml(bannerTagline) +
+      '</p>' +
       '<h1 id="pizza-rotator-title" class="text-2xl sm:text-3xl md:text-[42px] font-extrabold text-white tracking-tight leading-snug"></h1>' +
       '<p id="pizza-rotator-desc" class="text-xs sm:text-sm text-white/85 max-w-xl mx-auto leading-relaxed truncate"></p>' +
       '<div class="pt-2 flex flex-wrap items-center justify-center gap-3">' +
-      '<a id="pizza-rotator-detail-link" href="./products.html?cat=pizzas" class="px-4 sm:px-5 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold hover:brightness-110 transition-all duration-500 shadow-lg inline-flex items-center gap-1.5">' +
+      '<a id="pizza-rotator-detail-link" href="./products.html?cat=' +
+      encodeURIComponent(catKey) +
+      '" class="px-4 sm:px-5 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold hover:brightness-110 transition-all duration-500 shadow-lg inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">' +
       '<span>مشاهده و سفارش</span>' +
       '<span class="material-symbols-outlined text-base">arrow_back</span>' +
       '</a>' +
-      '<button type="button" id="pizza-rotator-quick-add" class="px-4 sm:px-5 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition-all cursor-pointer inline-flex items-center gap-1.5">' +
+      '<button type="button" id="pizza-rotator-quick-add" class="px-4 sm:px-5 py-2.5 rounded-full glass-panel text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">' +
       '<span id="pizza-rotator-cart-icon" class="material-symbols-outlined text-base text-[#ffd278] transition-colors duration-500">add_shopping_cart</span>' +
       '<span id="pizza-rotator-price" class="tabular-nums"></span>' +
       '</button>' +
       '</div>' +
       '</div>' +
       '<div class="absolute top-[68%] md:top-[75%] inset-x-0 -translate-y-1/2 flex justify-between items-center px-3 sm:px-7 z-20 pointer-events-none" dir="ltr">' +
-      '<button type="button" id="pizza-prev-btn" aria-label="پیتزای قبلی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
+      '<button type="button" id="pizza-prev-btn" aria-label="آیتم قبلی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
       '<span class="material-symbols-outlined text-2xl">chevron_left</span>' +
       '</button>' +
-      '<button type="button" id="pizza-next-btn" aria-label="پیتزای بعدی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
+      '<button type="button" id="pizza-next-btn" aria-label="آیتم بعدی" class="pointer-events-auto w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/35 bg-black/25 backdrop-blur-sm text-white hover:bg-white/15 hover:border-[#ffd278] transition-all flex items-center justify-center cursor-pointer">' +
       '<span class="material-symbols-outlined text-2xl">chevron_right</span>' +
       '</button>' +
       '</div>' +
@@ -1455,7 +2048,7 @@
           ringOffset: 0
         };
       }
-      var maxArc = 160;
+      var maxArc = totalItems >= 6 ? 156 : 160;
       var stepDesk = Math.min(38, maxArc / Math.max(1, totalItems - 1));
       var startDesk = -((totalItems - 1) / 2) * stepDesk;
       return {
@@ -1495,12 +2088,12 @@
       if (priceEl) priceEl.textContent = C.formatPrice(slide.product.price) + ' تومان';
     }
 
-    function renderFloatingIngredients(pizzaId, animated) {
+    function renderFloatingIngredients(itemId, animated) {
       if (!floatingStage) return;
       function mountSlots(shouldAnimate) {
         floatingStage.innerHTML = '';
         var wrapper = document.createElement('div');
-        wrapper.innerHTML = getCornerIngredientsMarkup(pizzaId);
+        wrapper.innerHTML = getCornerIngredientsMarkup(itemId);
         var newSlots = Array.prototype.slice.call(wrapper.children);
         newSlots.forEach(function (slot, i) {
           floatingStage.appendChild(slot);
@@ -1566,7 +2159,9 @@
       img.src = slide.image;
       img.alt = slide.name;
       img.referrerPolicy = 'no-referrer';
-      img.className = 'pizza-rotator-pie-img';
+      img.className = slide.isRoundPie
+        ? 'pizza-rotator-pie-img'
+        : 'pizza-rotator-pie-img pizza-rotator-pie-img--fit';
       img.onerror = function () {
         img.onerror = null;
         img.src = slide.product.image || FALLBACK_FOOD_IMG;
@@ -1625,7 +2220,7 @@
         });
       }, 220);
 
-      // Rotating circular pizza image transition
+      // Rotating circular food showcase transition
       var oldImg = pieContainer.querySelector('img.pizza-rotator-pie-img');
       var newImg = createPieImg(slide);
       var dir = newIndex > oldIndex ? 1 : -1;
@@ -1732,12 +2327,14 @@
       });
     }
 
-    global.addEventListener('resize', function () {
+    activeBannerResizeHandler = function () {
+      if (!document.body.contains(ring)) return;
       var nowMobile = global.innerWidth < 768;
       if (nowMobile !== isMobile) {
         buildRing();
       }
-    });
+    };
+    global.addEventListener('resize', activeBannerResizeHandler);
 
     buildRing();
   }
@@ -1786,13 +2383,13 @@
     var standardBannerEl = document.getElementById('menu-standard-banner');
 
     function syncCategoryBanner() {
-      var isPizzas = localState.category === 'pizzas';
+      var showRotating = Boolean(pizzaBannerEl);
       if (pizzaBannerEl) {
-        pizzaBannerEl.classList.toggle('hidden', !isPizzas);
-        if (isPizzas) initPizzaRotatingBanner(pizzaBannerEl);
+        pizzaBannerEl.classList.toggle('hidden', !showRotating);
+        renderCategoryRotatingBanner(pizzaBannerEl, localState.category);
       }
       if (standardBannerEl) {
-        standardBannerEl.classList.toggle('hidden', isPizzas);
+        standardBannerEl.classList.toggle('hidden', showRotating);
       }
     }
 
@@ -2017,6 +2614,133 @@
     var filtersEl = document.getElementById('offers-filters');
     var gridEl = document.getElementById('offers-grid');
 
+    function initHeroBanner() {
+      var bannerEl = document.getElementById('offers-hero-banner');
+      var parallaxEl = document.getElementById('offers-hero-parallax');
+      var scrollCta = document.getElementById('offers-scroll-cta');
+      var spotlightBody = document.getElementById('offers-spotlight-body');
+      var prevBtn = document.getElementById('offers-spotlight-prev');
+      var nextBtn = document.getElementById('offers-spotlight-next');
+      var spotlightBox = document.getElementById('offers-spotlight');
+
+      if (scrollCta && filtersEl) {
+        scrollCta.addEventListener('click', function () {
+          filtersEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      var reducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var finePointer =
+        window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+      if (bannerEl && parallaxEl && !reducedMotion && finePointer) {
+        bannerEl.addEventListener('mousemove', function (e) {
+          var rect = bannerEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var nx = (e.clientX - rect.left) / rect.width - 0.5;
+          var ny = (e.clientY - rect.top) / rect.height - 0.5;
+          var rx = (-ny * 4.5).toFixed(2);
+          var ry = (nx * 5.5).toFixed(2);
+          parallaxEl.style.transform =
+            'perspective(1150px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(1.015)';
+        });
+
+        bannerEl.addEventListener('mouseleave', function () {
+          parallaxEl.style.transform = 'perspective(1150px) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+      }
+
+      if (!spotlightBody) return;
+
+      var offerProducts = C.PRODUCTS.filter(function (p) {
+        return OFFER_IDS.indexOf(p.id) !== -1;
+      });
+      if (!offerProducts.length) return;
+
+      var spotIdx = 0;
+      var timerId = null;
+
+      function renderSpotlight() {
+        var prod = offerProducts[spotIdx];
+        if (!prod) return;
+        spotlightBody.innerHTML =
+          '<div class="flex items-center gap-3 animate-fade-up">' +
+          '<a href="./product.html?id=' +
+          encodeURIComponent(prod.id) +
+          '" class="w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-[#ffd278]/25 bg-[#1e2020]">' +
+          getProductImageTag(prod.image, prod.name, 'w-full h-full object-cover') +
+          '</a>' +
+          '<div class="min-w-0 flex-1 text-right">' +
+          '<a href="./product.html?id=' +
+          encodeURIComponent(prod.id) +
+          '" class="block text-sm font-bold text-[#fff8eb] hover:text-[#ffd278] transition-colors truncate">' +
+          C.escapeHtml(prod.name) +
+          '</a>' +
+          '<p class="text-[11px] text-[#d4c5ac] truncate mt-0.5">' +
+          C.escapeHtml(prod.categoryLabel || '') +
+          '</p>' +
+          '<div class="flex items-center justify-between gap-2 mt-1.5">' +
+          '<span class="text-xs font-bold text-[#ffd278] tabular-nums whitespace-nowrap">' +
+          C.formatPrice(prod.price) +
+          ' تومان</span>' +
+          '<button type="button" data-spot-add="' +
+          C.escapeHtml(prod.id) +
+          '" class="px-2.5 py-1 rounded-md bg-[#f0b209] text-[#2b1d00] text-[11px] font-bold hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0">+ سفارش</button>' +
+          '</div>' +
+          '</div>' +
+          '</div>';
+
+        var addBtn = spotlightBody.querySelector('[data-spot-add]');
+        if (addBtn) {
+          addBtn.addEventListener('click', function () {
+            addToCart(prod);
+          });
+        }
+      }
+
+      function stepSpotlight(delta) {
+        spotIdx = (spotIdx + delta + offerProducts.length) % offerProducts.length;
+        renderSpotlight();
+      }
+
+      function startTimer() {
+        if (reducedMotion || timerId) return;
+        timerId = window.setInterval(function () {
+          stepSpotlight(1);
+        }, 5200);
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          stopTimer();
+          stepSpotlight(-1);
+          startTimer();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          stopTimer();
+          stepSpotlight(1);
+          startTimer();
+        });
+      }
+      if (spotlightBox) {
+        spotlightBox.addEventListener('mouseenter', stopTimer);
+        spotlightBox.addEventListener('mouseleave', startTimer);
+      }
+
+      renderSpotlight();
+      startTimer();
+    }
+
     function renderFilters() {
       if (!filtersEl) return;
       filtersEl.innerHTML = OFFER_FILTERS.map(function (f) {
@@ -2120,6 +2844,7 @@
       });
     }
 
+    initHeroBanner();
     renderFilters();
     renderGrid();
   }
