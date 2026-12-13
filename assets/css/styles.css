@@ -616,6 +616,12 @@ body {
   will-change: transform;
 }
 
+@media (max-width: 767px) {
+  .offers-hero-photo {
+    filter: blur(3px) brightness(0.76);
+  }
+}
+
 @keyframes yumziOffersSteam {
   0% {
     transform: translate3d(0, 18px, 0) scale(0.85);
